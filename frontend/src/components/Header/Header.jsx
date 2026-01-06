@@ -8,7 +8,7 @@ const Header = () => {
     <header>
       <Navbar bg="dark" variant="dark" expand="md" collapseOnSelect>
         <Container>
-          <Navbar.Brand href="/" className="d-flex align-items-center">
+          <Navbar.Brand href="/" className="d-flex align-items-center" style={{fontWeight:'bold'}}>
             <img
               src={bookHub}
               width="80"

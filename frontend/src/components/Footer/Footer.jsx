@@ -16,12 +16,12 @@ const Footer = () => {
     <footer>
         <Container>
             <Row className="text-center py-3">
-                <Col md={4} className="mb-3 mb-md-0">
+                <Col md={4} className="mb-3 mb-md-4">
                     <h5>Follow Us</h5>
-                    <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="mx-2"><FaInstagram size={24} /></a>
-                    <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="mx-2"><FaLinkedin size={24} /></a>
-                    <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="mx-2"><FaGithub size={24} /></a>
-                    <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="mx-2"><FaTwitter size={24} /></a>
+                    <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="mx-2"><FaInstagram size={22} /></a>
+                    <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="mx-2"><FaLinkedin size={22} /></a>
+                    <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="mx-2"><FaGithub size={22} /></a>
+                    <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="mx-2"><FaTwitter size={22} /></a>
                 </Col>
                 <Col md={4} className="mb-3 mb-md-0">
                     <h5>BookHub</h5>

@@ -1,13 +1,24 @@
 import React from 'react'
 import { Navbar, Container, Nav} from 'react-bootstrap'
 import { FaBook, FaHome, FaUser, FaSignOutAlt, FaSignInAlt, FaShoppingCart} from 'react-icons/fa'
+import bookHub from '../../assets/bookHub.png'
 
 const Header = () => {
   return (
     <header>
       <Navbar bg="dark" variant="dark" expand="md" collapseOnSelect>
         <Container>
-          <Navbar.Brand href="/">BookHub</Navbar.Brand>
+          <Navbar.Brand href="/" className="d-flex align-items-center">
+            <img
+              src={bookHub}
+              width="80"
+              height="50"
+              style={{borderRadius: '45%'}}
+              className="d-inline-block align-top me-2"
+              alt="BookHub"
+            />
+            BookHub
+          </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
             <Nav className="ms-auto">

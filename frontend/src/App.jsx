@@ -1,8 +1,19 @@
 import React from 'react'
+import Header from './components/Header/Header.jsx'
+import Footer from './components/Footer/Footer.jsx'
+import { Container } from 'react-bootstrap'
 
 const App = () => {
   return (
-    <h1>Welcome To The BookHub</h1>
+    <>
+      <Header />
+      <main className="py-3">
+        <Container>
+          <h1>Welcome to BookHub</h1>
+        </Container>
+      </main>
+      <Footer />
+    </>
   )
 }
 

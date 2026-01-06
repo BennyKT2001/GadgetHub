@@ -1,8 +1,8 @@
 import React from 'react'
+import { Outlet } from 'react-router-dom'
 import Header from './components/Header/Header.jsx'
 import Footer from './components/Footer/Footer.jsx'
 import { Container } from 'react-bootstrap'
-import HomeScreen from './screens/HomeScreen.jsx'
 
 const App = () => {
   return (
@@ -10,7 +10,7 @@ const App = () => {
       <Header />
       <main className="py-3">
         <Container>
-          <HomeScreen />
+          <Outlet />
         </Container>
       </main>
       <Footer />

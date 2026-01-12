@@ -2,9 +2,10 @@
   "name": "bookhub",
   "version": "1.0.0",
   "description": "Simple MERN E-commerce Web App",
+  "type": "module",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node backend/server.js"
   },
   "repository": {
     "type": "git",
@@ -15,5 +16,8 @@
   "bugs": {
     "url": "https://github.com/BennyKT2001/bookHub/issues"
   },
-  "homepage": "https://github.com/BennyKT2001/bookHub#readme"
+  "homepage": "https://github.com/BennyKT2001/bookHub#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
 }

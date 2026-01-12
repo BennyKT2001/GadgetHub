@@ -1,0 +1,19 @@
+{
+  "name": "bookhub",
+  "version": "1.0.0",
+  "description": "Simple MERN E-commerce Web App",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BennyKT2001/bookHub.git"
+  },
+  "author": "Benny Kitwa",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/BennyKT2001/bookHub/issues"
+  },
+  "homepage": "https://github.com/BennyKT2001/bookHub#readme"
+}

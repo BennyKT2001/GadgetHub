@@ -1,9 +1,23 @@
 import React from 'react'
 import { Row, Col, Container } from 'react-bootstrap'
-import products from '../products'
+// import products from '../products'
 import Products from '../components/Products/Products.jsx'
+import { useEffect, useState } from 'react'
+import axios from 'axios'
 
 const HomeScreen = () => {
+
+    const [products, setProducts] = useState([]);
+
+    useEffect(() => {
+        const fetchProducts = async () => {
+            const { data } = await axios.get('/api/products');
+            setProducts(data);
+        };
+        fetchProducts();
+    }, []);
+
+
   return (
     <>
         <Container className="mt-4">

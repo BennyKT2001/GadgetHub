@@ -1,6 +1,10 @@
 import express from 'express';
 import products from './data/products.js';
-const PORT = 7009;
+import dotenv from 'dotenv';
+dotenv.config(); //! Load environment variables from .env file.
+
+
+const PORT = process.env.PORT || 8001; //! Use PORT from environment variables or default to 8000.
 
 const app = express(); //! Initializing the express app.
 

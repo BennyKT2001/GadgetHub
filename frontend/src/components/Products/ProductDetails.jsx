@@ -1,12 +1,25 @@
 import React from 'react'
 import { Link, useParams } from 'react-router-dom'
-import products from '../../products.js'
+// import products from '../../products.js'
 import { Row, Col, Image, ListGroup, Card, Button } from 'react-bootstrap'
 import Rating from '../Rating/Rating.jsx'
+import { useState, useEffect } from 'react'
+import axios from 'axios'
 
 const ProductDetails = () => {
+
+    const [product, setProduct] = useState({});
+
     const { id: productId } = useParams()
-    const product = products.find((p) => p._id === productId)
+    
+    useEffect(() => {
+        const fetchProduct = async () => {
+            const { data } = await axios.get(`/api/products/${productId}`);
+            setProduct(data);
+        };
+        fetchProduct();
+    }, [productId]);
+    
 
     if (!product) {
         return <div>Product not found</div>

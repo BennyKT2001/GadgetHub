@@ -7,6 +7,7 @@ import connectDB from './config/db.js';
 
 const PORT = process.env.PORT || 8001; //! Use PORT from environment variables or default to 8000.
 
+connectDB();
 const app = express(); //! Initializing the express app.
 
 app.get('/', (req, res) => { //! Basic route setting.

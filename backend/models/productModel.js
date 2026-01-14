@@ -1,5 +1,28 @@
 import mongoose from "mongoose";
 
+const reviewSchema = new mongoose.Schema({
+    user:{ //! Reference to the User model. to know who wrote the review.
+        type: mongoose.Schema.Types.ObjectId,
+        required: true,
+        ref: 'User'
+    },
+    name:{
+        type: String,
+        required: true
+    },
+    rating:{
+        type: Number,
+        required: true
+    },
+    comment:{
+        type: String,
+        required: true
+    }
+}, {
+    timestamps: true
+});
+
+
 const productShema = new mongoose.Schema({
     user:{
         type: mongoose.Schema.Types.ObjectId,

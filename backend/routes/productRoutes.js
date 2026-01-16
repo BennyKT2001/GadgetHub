@@ -8,6 +8,7 @@ import Product from '../models/productModel.js';
 router.get('/', asyncHandler(async (req, res) => {
     const products = await Product.find({});
     res.json(products);
+    throw new Error('Test error handling'); // For testing error middleware
 }));
 
 // Route to get a single product by ID
@@ -16,7 +17,8 @@ router.get('/:id', asyncHandler(async (req, res) => {
     if (product) {
         res.json(product);
     } else {
-        res.status(404).send({ message: 'Product Not Found...' });
+        res.status(404);
+        throw new Error(' ❌ Product not found ❌');
     }
 }));
 

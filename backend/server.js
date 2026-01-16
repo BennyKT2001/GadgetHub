@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 dotenv.config(); //! Load environment variables from .env file.
 import connectDB from './config/db.js';
 import productRoutes from './routes/productRoutes.js';
+import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 
 const PORT = process.env.PORT || 8001; //! Use PORT from environment variables or default to 8000.
@@ -15,6 +16,9 @@ app.get('/', (req, res) => { //! Basic route setting.
 });
 
 app.use('/api/products', productRoutes); //! Using the product routes.
+
+app.use(notFound); //! Middleware for handling 404 errors.
+app.use(errorHandler); //! Middleware for handling other errors.
 
 
 //! Starting the server...

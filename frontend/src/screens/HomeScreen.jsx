@@ -3,6 +3,8 @@ import { Row, Col, Container } from 'react-bootstrap'
 // import products from '../products'
 import Products from '../components/Products/Products.jsx'
 import { useGetProductsQuery } from '../slices/productsApiSlice';
+import Loader from '../components/Loader.jsx';
+import Message from '../components/Message.jsx';
 // import { useEffect, useState } from 'react'
 // import axios from 'axios'
 
@@ -15,8 +17,8 @@ const HomeScreen = () => {
     <>
 
     {isLoading ? (
-        <h2>Loading...</h2>
-    ) : error ? (<div>{error?.data?.message || error.error}</div>) : (<>
+        <Loader />
+    ) : error ? (<Message variant='danger'>{error?.data?.message || error.error}</Message>) : (<>
     
     <Container className="mt-4">
             <h1>Latest Products</h1>

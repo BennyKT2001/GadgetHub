@@ -9,5 +9,8 @@ const  baseQuery = fetchBaseQuery({
 export const apiSlice = createApi({
     baseQuery,
     tagTypes: ['Product', 'Order', 'User'],
-    endpoints: (builder) => ({}),
+    endpoints: (builder) => ({
+        // endpoints will be defined in specific api slices
+        
+    }),
 });

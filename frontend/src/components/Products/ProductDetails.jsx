@@ -4,6 +4,8 @@ import { Link, useParams } from 'react-router-dom'
 import { Row, Col, Image, ListGroup, Card, Button } from 'react-bootstrap'
 import Rating from '../Rating/Rating.jsx'
 import { useGetProductDetailsQuery } from '../../slices/productsApiSlice.js'
+import Loader from '../Loader.jsx'
+import Message from '../Message.jsx'
 
 const ProductDetails = () => {
 
@@ -16,7 +18,7 @@ const ProductDetails = () => {
         return <div>Product not found</div>
     }
 
-    console.log(product)
+    // console.log(product)
 
   return (
     <>
@@ -24,64 +26,65 @@ const ProductDetails = () => {
             Go Back
         </Link>
 
-        {isLoading ? <div>Loading...</div> : error ? <div>{error?.data?.message || error.error}</div> : !product ? <div>Error loading product details</div> : (<>
+        {isLoading ? <Loader /> : error ? <Message variant='danger'>{error?.data?.message || error.error}</Message> : !product ? <div>Error loading product details</div> : (
+            <>
                 <Row>
-                <Col md={5}>
-                    <Image src={product.image} alt={product.name} fluid />
-                </Col>
+                    <Col md={5}>
+                        <Image src={product.image} alt={product.name} fluid />
+                    </Col>
 
-                <Col md={4}>
-                    <ListGroup variant="flush">
-                        <ListGroup.Item>
-                            <h3>{product.name}</h3>
-                        </ListGroup.Item>
-
-                        <ListGroup.Item>
-                            <Rating value={product.rating} text={`${product.numReviews} reviews`} />
-                        </ListGroup.Item>
-
-                        <ListGroup.Item>
-                            Price: R{product.price}
-                        </ListGroup.Item>
-
-                        <ListGroup.Item>
-                            Description: {product.description}
-                        </ListGroup.Item>
-                    </ListGroup>
-                </Col>
-
-                <Col md={3}>
-                    <Card>
+                    <Col md={4}>
                         <ListGroup variant="flush">
                             <ListGroup.Item>
-                                <Row>
-                                    <Col>Price:</Col>
-                                    <Col>
-                                        <strong>R{product.price}</strong>
-                                    </Col>
-                                </Row>
+                                <h3>{product.name}</h3>
                             </ListGroup.Item>
 
                             <ListGroup.Item>
-                                <Row>
-                                    <Col>Status:</Col>
-                                    <Col>
-                                        <strong>{product.countInStock > 0 ? "In Stock" : "Out of Stock"}</strong>
-                                    </Col>
-                                </Row>
+                                <Rating value={product.rating} text={`${product.numReviews} reviews`} />
                             </ListGroup.Item>
 
                             <ListGroup.Item>
-                                <Button className="btn-block" type="button" disabled={product.countInStock === 0}>
-                                    Add to Cart
-                                </Button>
+                                Price: R{product.price}
+                            </ListGroup.Item>
+
+                            <ListGroup.Item>
+                                Description: {product.description}
                             </ListGroup.Item>
                         </ListGroup>
-                    </Card>
-                </Col>
-            </Row>
+                    </Col>
 
-        </>)}
+                    <Col md={3}>
+                        <Card>
+                            <ListGroup variant="flush">
+                                <ListGroup.Item>
+                                    <Row>
+                                        <Col>Price:</Col>
+                                        <Col>
+                                            <strong>R{product.price}</strong>
+                                        </Col>
+                                    </Row>
+                                </ListGroup.Item>
+
+                                <ListGroup.Item>
+                                    <Row>
+                                        <Col>Status:</Col>
+                                        <Col>
+                                            <strong>{product.countInStock > 0 ? "In Stock" : "Out of Stock"}</strong>
+                                        </Col>
+                                    </Row>
+                                </ListGroup.Item>
+
+                                <ListGroup.Item>
+                                    <Button className="btn-block" type="button" disabled={product.countInStock === 0}>
+                                        Add to Cart
+                                    </Button>
+                                </ListGroup.Item>
+                            </ListGroup>
+                        </Card>
+                    </Col>
+                </Row>
+
+            </>)}
 
     </>
   )

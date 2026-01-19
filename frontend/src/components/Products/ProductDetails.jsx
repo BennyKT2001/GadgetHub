@@ -1,15 +1,25 @@
-import React from 'react'
-import { Link, useParams } from 'react-router-dom'
-// import products from '../../products.js'
-import { Row, Col, Image, ListGroup, Card, Button } from 'react-bootstrap'
+import React, { useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Row, Col, Image, ListGroup, Card, Button, Form } from 'react-bootstrap'
 import Rating from '../Rating/Rating.jsx'
 import { useGetProductDetailsQuery } from '../../slices/productsApiSlice.js'
 import Loader from '../Loader.jsx'
 import Message from '../Message.jsx'
+import { addToCart } from '../../slices/cartSlice.js'
+import { useDispatch } from 'react-redux'
 
 const ProductDetails = () => {
 
     const { id: productId } = useParams();
+
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    const [qty, setQty] = useState(1);
+    const addToCartHandler = () => {
+        dispatch(addToCart({ ...product, qty }));
+        navigate('/cart');
+    }
 
     const { data: product, isLoading, error } = useGetProductDetailsQuery(productId);
     
@@ -74,8 +84,31 @@ const ProductDetails = () => {
                                     </Row>
                                 </ListGroup.Item>
 
+                                {product.countInStock > 0 && (
+                                    <ListGroup.Item>
+                                        <Row>
+                                            <Col>Qty</Col>
+                                            <Col>
+                                                <Form.Control
+                                                    as="select"
+                                                    value={qty}
+                                                    onChange={(e) => setQty(Number(e.target.value))}
+                                                >
+                                                    {[...Array(product.countInStock).keys()].map((x) => (
+                                                        <option key={x + 1} value={x + 1}>
+                                                            {x + 1}
+                                                        </option>
+                                                    ))}
+                                                </Form.Control>
+                                            </Col>
+                                        </Row>
+                                    </ListGroup.Item>
+                                )}
+
                                 <ListGroup.Item>
-                                    <Button className="btn-block" type="button" disabled={product.countInStock === 0}>
+                                    <Button className="btn-block" type="button" disabled={product.countInStock === 0}
+                                        onClick={addToCartHandler}
+                                    >
                                         Add to Cart
                                     </Button>
                                 </ListGroup.Item>

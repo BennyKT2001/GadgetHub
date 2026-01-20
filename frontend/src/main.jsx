@@ -8,12 +8,14 @@ import './index.css'
 import App from './App.jsx'
 import HomeScreen from './screens/HomeScreen.jsx'
 import ProductDetails from './components/Products/ProductDetails.jsx'
+import CartScreen from './screens/cartScreen.jsx'
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<App />}>
       <Route index={true} path="/" element={<HomeScreen />} />
       <Route path="/product/:id" element={<ProductDetails />} />
+      <Route path="/cart" element={<CartScreen />} />
     </Route>
   )
 )

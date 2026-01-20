@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { updateCart } from '../utils/cartUtils';
 
 const initialState = localStorage.getItem('cart') ? JSON.parse(localStorage.getItem('cart')) : {cartItems: []};
 
@@ -18,19 +19,8 @@ const cartSlice = createSlice({
                 state.cartItems = [...state.cartItems, item];
             }
 
-            //! Calculate items price
-            state.itemsPrice = state.cartItems.reduce((acc, item) => acc + item.price * item.qty, 0);
+            return updateCart(state);
 
-            //! Calculate shipping price
-            state.shippingPrice = state.itemsPrice > 200 ? 0 : 20;
-
-            //! Calculate tax price
-            state.taxPrice = Number((0.15 * state.itemsPrice).toFixed(2));
-
-            //! Calculate total price
-            state.totalPrice = Number((state.itemsPrice + state.shippingPrice + state.taxPrice).toFixed(2));
-
-            localStorage.setItem('cart', JSON.stringify(state));
         },
 
         removeFromCart: (state, action) => {},

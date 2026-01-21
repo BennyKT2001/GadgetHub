@@ -7,10 +7,16 @@ import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import userRoutes from './routes/userRoutes.js';
 
 
+
 const PORT = process.env.PORT || 8001; //! Use PORT from environment variables or default to 8000.
 
 connectDB();
 const app = express(); //! Initializing the express app.
+
+app.use(express.json()); //! Middleware to parse JSON request bodies.
+app.use(express.urlencoded({ extended: true })); //! Middleware to parse URL-encoded request bodies.
+
+//! Basic route to check server status.
 
 app.get('/', (req, res) => { //! Basic route setting.
     res.send('Server running...');

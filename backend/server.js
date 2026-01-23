@@ -5,6 +5,7 @@ import connectDB from './config/db.js';
 import productRoutes from './routes/productRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import userRoutes from './routes/userRoutes.js';
+import cookieParser from 'cookie-parser'; //! middleware to parse cookies from incoming requests and attach them to req.cookies...
 
 
 
@@ -15,6 +16,8 @@ const app = express(); //! Initializing the express app.
 
 app.use(express.json()); //! Middleware to parse JSON request bodies.
 app.use(express.urlencoded({ extended: true })); //! Middleware to parse URL-encoded request bodies.
+
+app.use(cookieParser()); //! Middleware to parse cookies.
 
 //! Basic route to check server status.
 

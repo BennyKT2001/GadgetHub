@@ -84,7 +84,7 @@ const logoutUser = asyncHandler(async (req, res) => {
 // @route   GET /api/users/profile
 // @access  Private
 const getUserProfile = asyncHandler(async (req, res) => {
-  // res.send("Get user profile route");
+  res.send("Get user profile route");
   //! Get user details from database using the user ID stored in req.user by the protect middleware:
   const user = await User.findById(req.user._id);
 

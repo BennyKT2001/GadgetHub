@@ -14,6 +14,8 @@ const authUser = asyncHandler(async (req, res) => {
 
         generateToken(res, user._id);
 
+        // res.send('User logged in successfully');
+
         res.status(200).json({
             message: "User logged in successfully",
             _id: user._id,
@@ -84,7 +86,7 @@ const logoutUser = asyncHandler(async (req, res) => {
 // @route   GET /api/users/profile
 // @access  Private
 const getUserProfile = asyncHandler(async (req, res) => {
-  res.send("Get user profile route");
+  // res.send("Get user profile route");
   //! Get user details from database using the user ID stored in req.user by the protect middleware:
   const user = await User.findById(req.user._id);
 
@@ -110,7 +112,34 @@ const getUserProfile = asyncHandler(async (req, res) => {
 // @route   PUT /api/users/profile
 // @access  Private
 const updateUserProfile = asyncHandler(async (req, res) => {
-  res.send("Update user profile route");
+  // res.send("Update user profile route");
+  const user = await User.findById(req.user._id);
+
+  //! If user found, update user details:
+  if(user) {
+    user.name = req.body.name || user.name; //? This means if req.body.name exists, use it; otherwise, keep existing user.name
+    user.email = req.body.email || user.email;
+
+    if(req.body.password) {
+      user.password = req.body.password; //? This means if req.body.password exists, use it; otherwise, keep existing user.password.
+    }
+
+    const updatedUser = await user.save();
+    generateToken(res, updatedUser._id); // Refresh token on profile update
+
+    res.status(200).json({
+      message: 'User profile updated successfully',
+      _id: updatedUser._id,
+      name: updatedUser.name,
+      email: updatedUser.email,
+      isAdmin: updatedUser.isAdmin,
+    });
+
+  } else {
+    res.status(404);
+    throw new Error('User not found');
+  };
+
 });
 
 

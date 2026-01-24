@@ -15,11 +15,12 @@ const authUser = asyncHandler(async (req, res) => {
         generateToken(res, user._id);
 
         res.status(200).json({
+            message: "User logged in successfully",
             _id: user._id,
             name: user.name,
             email: user.email,
             isAdmin: user.isAdmin,
-        }).message = "Login successful";
+        });
     } else {
         res.status(401);
         throw new Error("Invalid email or password");
@@ -52,6 +53,7 @@ const registerUser = asyncHandler(async (req, res) => {
     if(user) {
       generateToken(res, user._id);
       res.status(201).json({
+        message: 'User registered successfully',
         _id: user._id,
         name: user.name,
         email: user.email,
@@ -65,7 +67,7 @@ const registerUser = asyncHandler(async (req, res) => {
 
 
 
-      // @desc    Logout user & clear cookie
+// @desc    Logout user & clear cookie
 // @route   POST /api/users/logout
 // @access  Private
 const logoutUser = asyncHandler(async (req, res) => {
@@ -82,8 +84,27 @@ const logoutUser = asyncHandler(async (req, res) => {
 // @route   GET /api/users/profile
 // @access  Private
 const getUserProfile = asyncHandler(async (req, res) => {
-  res.send("Get user profile route");
+  // res.send("Get user profile route");
+  //! Get user details from database using the user ID stored in req.user by the protect middleware:
+  const user = await User.findById(req.user._id);
+
+  //! If user found, send user details as response:
+  if (user) {
+    generateToken(res, user._id); // Refresh token on profile fetch
+
+    res.status(200).json({
+      message: 'User profile fetched successfully',
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      isAdmin: user.isAdmin,
+    });
+  } else {
+    res.status(404);
+    throw new Error('User not found');
+  }
 });
+  
 
 // @desc    Update user profile
 // @route   PUT /api/users/profile

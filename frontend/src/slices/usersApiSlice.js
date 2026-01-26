@@ -13,7 +13,7 @@ export const usersApiSlice = apiSlice.injectEndpoints({
 
         register: builder.mutation({ //! This will be used to register the user by sending a POST request to the register endpoint
             query: (data) => ({
-                url: `${USERS_URL}/register`,
+                url: `${USERS_URL}`,
                 method: 'POST',
                 body: data,
             }),

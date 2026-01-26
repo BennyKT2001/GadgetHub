@@ -3,16 +3,30 @@ import { Navbar, Container, Nav, Badge, NavDropdown} from 'react-bootstrap'
 import { FaBook, FaHome, FaUser, FaSignOutAlt, FaSignInAlt, FaShoppingCart} from 'react-icons/fa'
 import bookHub from '../../assets/bookHub.png'
 import { LinkContainer } from 'react-router-bootstrap'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { useLogoutMutation } from '../../slices/usersApiSlice'
+import { logout } from '../../slices/authSlice.js'
+import { useNavigate } from 'react-router-dom'
+
 
 const Header = () => {
 
   const cartItems = useSelector((state) => state.cart.cartItems);
   const userInfo = useSelector((state) => state.auth.userInfo);
 
-  const logoutHandler = () => {
-    // localStorage.removeItem('userInfo');
-    // localStorage.removeItem('cart');
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const [logoutApiCall] = useLogoutMutation();
+
+  const logoutHandler = async() => {
+    try {
+      await logoutApiCall().unwrap();
+      dispatch(logout());
+      navigate('/login');
+    } catch (error) {
+      console.log(error);
+    }
     console.log('logout');
   }
 

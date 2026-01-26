@@ -1,5 +1,5 @@
 import React from 'react'
-import { Navbar, Container, Nav, Badge} from 'react-bootstrap'
+import { Navbar, Container, Nav, Badge, NavDropdown} from 'react-bootstrap'
 import { FaBook, FaHome, FaUser, FaSignOutAlt, FaSignInAlt, FaShoppingCart} from 'react-icons/fa'
 import bookHub from '../../assets/bookHub.png'
 import { LinkContainer } from 'react-router-bootstrap'
@@ -8,6 +8,14 @@ import { useSelector } from 'react-redux'
 const Header = () => {
 
   const cartItems = useSelector((state) => state.cart.cartItems);
+  const userInfo = useSelector((state) => state.auth.userInfo);
+
+  const logoutHandler = () => {
+    // localStorage.removeItem('userInfo');
+    // localStorage.removeItem('cart');
+    console.log('logout');
+  }
+
   console.log('Cart Items in Header:', cartItems);
 
   return (
@@ -43,11 +51,20 @@ const Header = () => {
                 </Nav.Link>
               </LinkContainer>
 
-              <LinkContainer to="/login">
+              { userInfo ? (
+                <NavDropdown title={userInfo.name} id="username">
+                  <LinkContainer to='/profile'>
+                    <NavDropdown.Item>Profile</NavDropdown.Item>
+                  </LinkContainer>
+                  <NavDropdown.Item onClick={logoutHandler}>Logout</NavDropdown.Item>
+                </NavDropdown>
+              ) : (
+                <LinkContainer to="/login">
                   <Nav.Link>
                     <FaUser /> Sign In
                   </Nav.Link>
               </LinkContainer>
+              )}
 
             </Nav>
           </Navbar.Collapse>

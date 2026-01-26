@@ -20,4 +20,6 @@ export const usersApiSlice = apiSlice.injectEndpoints({
     }),
 });
 
-export const { useGetUsersQuery } = usersApiSlice;
+export const { useLoginMutation } = usersApiSlice;
+
+// `${USERS_URL}/auth`,

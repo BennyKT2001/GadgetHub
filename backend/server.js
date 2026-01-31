@@ -5,6 +5,7 @@ import connectDB from './config/db.js';
 import productRoutes from './routes/productRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import userRoutes from './routes/userRoutes.js';
+import orderRoutes from './routes/orderRoutes.js'
 import cookieParser from 'cookie-parser'; //! middleware to parse cookies from incoming requests and attach them to req.cookies...
 
 
@@ -27,6 +28,7 @@ app.get('/', (req, res) => { //! Basic route setting.
 
 app.use('/api/products', productRoutes); //! Using the product routes.
 app.use('/api/users', userRoutes); //! Using the user routes.
+app.use('/api/orders', orderRoutes);
 
 app.use(notFound); //! Middleware for handling 404 errors.
 app.use(errorHandler); //! Middleware for handling other errors.

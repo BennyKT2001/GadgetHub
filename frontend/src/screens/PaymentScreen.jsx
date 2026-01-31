@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Button, Col, Form } from 'react-bootstrap'
 import FormContainer from '../components/FormContainer'
-import CheckOutSteps from '../components/CheckOutSteps'
+import CheckOutSteps from '../components/CheckOutSteps.jsx'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { savePaymentMethod } from '../slices/cartSlice'

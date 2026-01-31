@@ -16,23 +16,23 @@ const HomeScreen = () => {
   return (
     <>
 
-    {isLoading ? (
-        <Loader />
-    ) : error ? (<Message variant='danger'>{error?.data?.message || error.error}</Message>) : (<>
-    
-    <Container className="mt-4">
-            <h1>Latest Products</h1>
-            <Row>
-                {products.map((product) => ( // key={product._id }
-                    <Col key={product._id} sm={12} md={6} lg={4} xl={3}>
-                        {/* <h3>{product.name}</h3> */}
-                        <Products product={product} />
-                    </Col>
-                ))}
-            </Row>
-        </Container>
-    
-    </>)}
+        {isLoading ? (
+            <Loader />
+        ) : error ? (<Message variant='danger'>{error?.data?.message || error.error}</Message>) : (<>
+        
+            <Container className="mt-4">
+                <h1>Latest Products</h1>
+                <Row>
+                    {products.map((product) => ( // key={product._id }
+                        <Col key={product._id} sm={12} md={6} lg={4} xl={3}>
+                            {/* <h3>{product.name}</h3> */}
+                            <Products product={product} />
+                        </Col>
+                    ))}
+                </Row>
+            </Container>
+        
+        </>)}
 
     </>
   )

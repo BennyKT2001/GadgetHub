@@ -11,6 +11,8 @@ import ProductDetails from './components/Products/ProductDetails.jsx'
 import CartScreen from './screens/cartScreen.jsx'
 import LoginScreen from './screens/auth/LoginScreen.jsx'
 import RegisterScreen from './screens/auth/RegisterScreen.jsx'
+import ShippingScreen from './screens/ShippingScreen.jsx'
+
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -20,6 +22,7 @@ const router = createBrowserRouter(
       <Route path="/cart" element={<CartScreen />} />
       <Route path="/login" element={<LoginScreen />} />
       <Route path="/register" element={<RegisterScreen />} />
+      <Route path="/shipping" element={<ShippingScreen />} />
     </Route>
   )
 )

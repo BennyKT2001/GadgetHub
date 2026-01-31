@@ -7,14 +7,46 @@ import asyncHandler from '../middleware/asyncHandler.js';
 //@route POST /api/orders
 //@access Private
 const addOrderItems = asyncHandler(async (req, res) => {
-    res.send("Add order route");
+    const { //! Get order details from request body, which is sent by client on checkout form...
+        orderItems,
+        shippingAddress,
+        paymentMethod,
+        itemsPrice,
+        taxPrice,
+        shippingPrice,
+        totalPrice
+    } = req.body;
+
+    if(orderItems && orderItems.length === 0) { //! If no order items are found...
+        res.status(400);
+        throw new Error('No order items');
+    } else { //! If order items are found...
+        const order = new Order({ //! Create new order
+            orderItems: orderItems.map((x) => ({ //** Map order items to new order to add product ID to each order item
+                ...x,
+                product: x._id,
+            })),
+            user: req.user._id,
+            shippingAddress,
+            paymentMethod,
+            itemsPrice,
+            taxPrice,
+            shippingPrice,
+            totalPrice
+        });
+
+        const createdOrder = await order.save();
+        res.status(201).json(createdOrder);
+    }
+
 });
 
 //@desc Get logged in user Orders
 //@route GET /api/orders/myorders
 //@access Private
 const getMyOrders = asyncHandler(async (req, res) => {
-    res.send("Get my orders route");
+    const orders = await Order.find({ user: req.user._id });
+    res.json(orders);
 });
 
 
@@ -22,7 +54,13 @@ const getMyOrders = asyncHandler(async (req, res) => {
 //@route GET /api/orders/:id
 //@access Private
 const getOrderById = asyncHandler(async (req, res) => {
-    res.send("Get order by ID route");
+    const order = await Order.findById(req.params.id).populate('user', 'name email'); //! This populates the user field in the order with the user's name and email
+    if(order) {
+        res.json(order);
+    } else {
+        res.status(404);
+        throw new Error('Order not found');
+    }
 });
 
 //@desc Update order to paid

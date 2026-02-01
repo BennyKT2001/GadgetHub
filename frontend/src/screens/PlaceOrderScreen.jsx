@@ -46,101 +46,205 @@ const PlaceOrderScreen = () => {
     }
 
   return (
-    <>
-        <CheckoutSteps step1 step2 step3 step4 />
+  <>
+    <CheckoutSteps step1 step2 step3 step4 />
 
-        <Row className='justify-content-md-center'>
-            
-            <Col md={8}>
-                <ListGroup variant='flush'>
-                    <ListGroup.Item>
-                        <h2>Shipping</h2>
-                        <p>
-                            <strong>Address: </strong>
-                            {cart.shippingAddress.address}, {cart.shippingAddress.city}, {cart.shippingAddress.postalCode}, {cart.shippingAddress.country}
+    <Row className="justify-content-center mb-5">
+
+      {/* Left Section */}
+        <Col md={8}>
+
+            <Card className="mb-4 shadow-sm border-0 rounded-4">
+
+                <Card.Body>
+
+                    {/* Shipping */}
+                    <div className="mb-4">
+                        <h4 className="fw-bold mb-2">
+                            📦 Shipping Address
+                        </h4>
+
+                        <p className="text-muted mb-0">
+                            {cart.shippingAddress.address},{' '}
+                            {cart.shippingAddress.city},{' '}
+                            {cart.shippingAddress.postalCode},{' '}
+                            {cart.shippingAddress.country}
                         </p>
-                    </ListGroup.Item>
+                    </div>
 
-                    <ListGroup.Item>
-                        <h2>Payment Method</h2>
-                        <p>
-                            <strong>Method: </strong>
+                    <hr />
+
+                    {/* Payment */}
+                    <div className="mb-4">
+                        <h4 className="fw-bold mb-2">
+                            💳 Payment Method
+                        </h4>
+
+                        <p className="text-muted mb-0">
                             {cart.paymentMethod}
                         </p>
-                    </ListGroup.Item>
+                    </div>
 
-                    <ListGroup.Item>
-                        <h2>Order Items</h2>
-                        {cart.cartItems.length === 0 ? <Message variant='info'>Your cart is empty</Message> : (
-                            <ListGroup variant='flush'>
-                                {cart.cartItems.map((item, index) => (
-                                    <ListGroup.Item key={index}>
-                                        <Row>
-                                            <Col md={1}>
-                                                <Image src={item.image} alt={item.name} fluid rounded/>
-                                            </Col>
-                                            <Col>
-                                                <Link to={`/product/${item._id}`}>{item.name}</Link>
-                                            </Col>
-                                            <Col md={4}>
-                                                {item.qty} x R{item.price} = R{item.qty * item.price}
-                                            </Col>
-                                        </Row>
-                                    </ListGroup.Item>
-                                ))}
+                    <hr />
+
+                    {/* Items */}
+                    <div>
+                        <h4 className="fw-bold mb-3">
+                            🛒 Order Items
+                        </h4>
+
+                        {cart.cartItems.length === 0 ? (
+                            <Message variant="info">
+                                Your cart is empty
+                            </Message>
+                        ) : (
+                            <ListGroup variant="flush">
+
+                            {cart.cartItems.map((item, index) => (
+                                <ListGroup.Item
+                                key={index}
+                                className="py-3"
+                                >
+                                <Row className="align-items-center">
+
+                                    <Col md={2}>
+                                        <Image
+                                            src={item.image}
+                                            alt={item.name}
+                                            fluid
+                                            rounded
+                                            className="border"
+                                        />
+                                    </Col>
+
+                                    <Col md={6}>
+                                        <Link
+                                            to={`/product/${item._id}`}
+                                            className="fw-semibold text-decoration-none"
+                                            style={{ color: '#00bcd4' }}
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    </Col>
+
+                                    <Col
+                                        md={4}
+                                        className="text-end fw-semibold"
+                                        >
+                                        {item.qty} × R{item.price} ={' '}
+                                        <span className="text-success">
+                                            R{item.qty * item.price}
+                                        </span>
+                                    </Col>
+
+                                </Row>
+                                </ListGroup.Item>
+                            ))}
+
                             </ListGroup>
                         )}
-                    </ListGroup.Item>
-                </ListGroup>
-            </Col>
+                    </div>
 
-            <Col md={4}>
-                <Card>
-                    <ListGroup variant='flush'>
-                        <ListGroup.Item>
-                            <h2>Order Summary</h2>
-                        </ListGroup.Item>
-                        <ListGroup.Item>
-                            <Row>
-                                <Col>Items</Col>
-                                <Col>R{cart.itemsPrice}</Col>
-                            </Row>
-                        </ListGroup.Item>
-                        <ListGroup.Item>
-                            <Row>
-                                <Col>Shipping</Col>
-                                <Col>R{cart.shippingPrice}</Col>
-                            </Row>
-                        </ListGroup.Item>
-                        <ListGroup.Item>
-                            <Row>
-                                <Col>Tax</Col>
-                                <Col>R{cart.taxPrice}</Col>
-                            </Row>
-                        </ListGroup.Item>
-                        <ListGroup.Item>
-                            <Row>
-                                <Col>Total</Col>
-                                <Col>R{cart.totalPrice}</Col>
-                            </Row>
-                        </ListGroup.Item>
+                </Card.Body>
+            </Card>
 
-                        <ListGroup.Item>
-                            {error && <Message variant='danger'>{error?.data?.message || error.error}</Message>}
-                        </ListGroup.Item>
+        </Col>
 
-                        <ListGroup.Item>
-                            <Button type='button' className='btn-block' disabled={cart.cartItems === 0} onClick={placeOrderHandler}>Place Order</Button>
-                            {isLoading && <Loader />}
-                        </ListGroup.Item>
-                    </ListGroup>
-                </Card>
-            </Col>
+      {/* Right Section */}
+      <Col md={4}>
 
-        </Row>
-        
-    </>
-  )
+        <Card className="shadow-lg border-0 rounded-4 sticky-top" style={{ top: '90px' }}>
+
+          <Card.Body>
+
+            <h4 className="fw-bold mb-4 text-center">
+              🧾 Order Summary
+            </h4>
+
+            <ListGroup variant="flush">
+
+              <ListGroup.Item className="border-0 px-0">
+                <Row>
+                  <Col>Items</Col>
+                  <Col className="text-end">
+                    R{cart.itemsPrice}
+                  </Col>
+                </Row>
+              </ListGroup.Item>
+
+              <ListGroup.Item className="border-0 px-0">
+                <Row>
+                  <Col>Shipping</Col>
+                  <Col className="text-end">
+                    R{cart.shippingPrice}
+                  </Col>
+                </Row>
+              </ListGroup.Item>
+
+              <ListGroup.Item className="border-0 px-0">
+                <Row>
+                  <Col>Tax</Col>
+                  <Col className="text-end">
+                    R{cart.taxPrice}
+                  </Col>
+                </Row>
+              </ListGroup.Item>
+
+              <hr />
+
+              <ListGroup.Item className="border-0 px-0">
+                <Row className="fw-bold fs-5">
+                  <Col>Total</Col>
+                  <Col className="text-end text-success">
+                    R{cart.totalPrice}
+                  </Col>
+                </Row>
+              </ListGroup.Item>
+
+              {error && (
+                <ListGroup.Item className="border-0 px-0">
+                  <Message variant="danger">
+                    {error?.data?.message || error.error}
+                  </Message>
+                </ListGroup.Item>
+              )}
+
+              <ListGroup.Item className="border-0 px-0 mt-3">
+
+                <Button
+                  type="button"
+                  className="w-100 py-2 fw-semibold"
+                  disabled={cart.cartItems === 0}
+                  onClick={placeOrderHandler}
+                  style={{
+                    background: '#00e5ff',
+                    border: 'none',
+                    color: '#000',
+                  }}
+                >
+                  ✅ Place Order Securely
+                </Button>
+
+                {isLoading && (
+                  <div className="text-center mt-3">
+                    <Loader />
+                  </div>
+                )}
+
+              </ListGroup.Item>
+
+            </ListGroup>
+
+          </Card.Body>
+
+        </Card>
+
+      </Col>
+
+    </Row>
+  </>
+);
+
 }
 
 export default PlaceOrderScreen

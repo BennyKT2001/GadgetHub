@@ -86,7 +86,7 @@ const Footer = () => {
                     <hr style={{ borderColor: 'rgba(255,255,255,0.2)', }} />
 
                     <p className="text-center pb-3" style={{ fontSize: '0.8rem', opacity: 0.6, }} >
-                        Built using M.E.R.N Stack
+                        Built using the M.E.R.N Stack
                     </p>
                 </Col>
             </Row>

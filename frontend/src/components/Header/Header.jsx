@@ -34,58 +34,130 @@ const Header = () => {
 
   return (
     <header>
-      <Navbar bg="dark" variant="dark" expand="md" collapseOnSelect>
+      <Navbar
+        expand="md"
+        collapseOnSelect
+        className="shadow-sm"
+        style={{
+          background: 'linear-gradient(135deg, #0f2027, #203a43, #2c5364)',
+          padding: '12px 0',
+        }}
+        variant="dark"
+      >
         <Container>
+
+          {/* Brand */}
           <LinkContainer to="/">
-            <Navbar.Brand className="d-flex align-items-center" style={{fontWeight:'bold'}}>
+            <Navbar.Brand
+              className="d-flex align-items-center gap-2"
+              style={{
+                fontWeight: '700',
+                fontSize: '1.4rem',
+                letterSpacing: '1px',
+              }}
+            >
               <img
                 src={bookHub}
-                width="80"
+                width="50"
                 height="50"
-                style={{borderRadius: '45%'}}
-                className="d-inline-block align-top me-2"
+                className="rounded-circle border border-light"
                 alt="BookHub"
               />
-              BookHub
+
+              <span style={{ color: '#00e5ff' }}>
+                Gadget<span style={{ color: '#fff' }}>Hub</span>
+              </span>
             </Navbar.Brand>
           </LinkContainer>
+
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
+
           <Navbar.Collapse id="basic-navbar-nav">
-            <Nav className="ms-auto">
+
+            {/* Right Side */}
+            <Nav className="ms-auto align-items-center gap-3">
+
+              {/* Cart */}
               <LinkContainer to="/cart">
-                <Nav.Link>
-                  <FaShoppingCart /> Cart
-                  {
-                    cartItems.length > 0 && (
-                      <Badge pill bg="success" style={{marginLeft: '5px'}}>
-                        {cartItems.reduce((acc, item) => acc + item.qty, 0)}
-                      </Badge>
-                    )
-                  }
+                <Nav.Link
+                  className="position-relative px-3"
+                  style={{
+                    fontSize: '1.1rem',
+                    transition: '0.3s',
+                  }}
+                >
+                  <FaShoppingCart size={18} />{' '}
+                  <span className="ms-1">Cart</span>
+
+                  {cartItems.length > 0 && (
+                    <Badge
+                      pill
+                      bg="danger"
+                      className="position-absolute top-0 start-100 translate-middle"
+                      style={{
+                        fontSize: '0.7rem',
+                        padding: '6px 8px',
+                      }}
+                    >
+                      {cartItems.reduce((acc, item) => acc + item.qty, 0)}
+                    </Badge>
+                  )}
                 </Nav.Link>
               </LinkContainer>
 
-              { userInfo ? (
-                <NavDropdown title={userInfo.name} id="username">
-                  <LinkContainer to='/profile'>
-                    <NavDropdown.Item>Profile</NavDropdown.Item>
+              {/* User */}
+              {userInfo ? (
+                <NavDropdown
+                  title={
+                    <span className="fw-semibold">
+                      <FaUser className="me-1" />
+                      {userInfo.name}
+                    </span>
+                  }
+                  id="username"
+                  menuVariant="dark"
+                  align="end"
+                >
+                  <LinkContainer to="/profile">
+                    <NavDropdown.Item>
+                      Profile
+                    </NavDropdown.Item>
                   </LinkContainer>
-                  <NavDropdown.Item onClick={logoutHandler}>Logout</NavDropdown.Item>
+
+                  <NavDropdown.Divider />
+
+                  <NavDropdown.Item
+                    onClick={logoutHandler}
+                    className="text-danger"
+                  >
+                    <FaSignOutAlt className="me-1" />
+                    Logout
+                  </NavDropdown.Item>
                 </NavDropdown>
               ) : (
                 <LinkContainer to="/login">
-                  <Nav.Link>
-                    <FaUser /> Sign In
+                  <Nav.Link
+                    className="px-3 py-2 rounded-pill"
+                    style={{
+                      background: '#00e5ff',
+                      color: '#000',
+                      fontWeight: '600',
+                      transition: '0.3s',
+                    }}
+                  >
+                    <FaSignInAlt className="me-1" />
+                    Sign In
                   </Nav.Link>
-              </LinkContainer>
+                </LinkContainer>
               )}
 
             </Nav>
           </Navbar.Collapse>
+
         </Container>
       </Navbar>
     </header>
-  )
+  );
 }
 
 export default Header

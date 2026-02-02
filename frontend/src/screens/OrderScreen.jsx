@@ -37,9 +37,15 @@ const OrderScreen = () => {
                 });
                 paypalDispatch({ type: 'setLoadingStatus', value: 'pending' });
             }
-            loadPayPalScript();
+            if (order && !order.isPaid) {
+                if (!window.paypal) {
+                    loadPayPalScript();
+                } else {
+                    paypalDispatch({ type: 'setLoadingStatus', value: 'success' });
+                }
+            }
         }
-    }, [order, paypal]);
+    }, [order, paypal, loadingPayPal, errorPayPal, paypalDispatch]);
 
   return isLoading ? (
     <Loader />

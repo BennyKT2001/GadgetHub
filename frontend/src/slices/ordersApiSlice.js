@@ -11,23 +11,15 @@ export const ordersApiSlice = apiSlice.injectEndpoints({ //! This helps to injec
             }),
             // invalidatesTags: ['Order']
         }),
-        // deliverOrder: builder.mutation({
-        //     query: (id) => ({
-        //         url: `/orders/${id}/deliver`,
-        //         method: 'PUT'
-        //     }),
-        //     invalidatesTags: ['Order']
-        // }),
-        // getMyOrders: builder.query({
-        //     query: () => '/orders/myorders',
-        //     providesTags: ['Order']
-        // })
+        getOrderDetails: builder.query({
+            query: (orderId) => ({
+                url: `${ORDERS_URL}/${orderId}`,
+            }),
+            keepUnusedDataFor: 5,
+        })
     })
 });
 
 
 export const {
-    useCreateOrderMutation,
-    // useDeliverOrderMutation,
-    // useGetMyOrdersQuery
-} = ordersApiSlice
+    useCreateOrderMutation, useGetOrderDetailsQuery } = ordersApiSlice;

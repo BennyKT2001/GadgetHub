@@ -4,7 +4,11 @@ import { Row, Col, Button, Image, Card, ListGroup, Form, ListGroupItem} from 're
 import Message from '../components/Message'
 import Loader from '../components/Loader'
 import { useDispatch, useSelector } from 'react-redux'
-import { useGetOrderDetailsQuery } from '../slices/ordersApiSlice'
+import { useGetOrderDetailsQuery, useGetPayPalClientIdQuery, usePayOrderMutation } from '../slices/ordersApiSlice'
+import { PayPalButtons, usePayPalScriptReducer } from '@paypal/react-paypal-js'
+import { toast } from 'react-toastify'
+import { useEffect } from 'react'
+
 
 
 const OrderScreen = () => {
@@ -12,6 +16,30 @@ const OrderScreen = () => {
     const { id: orderId } = useParams();
 
     const { data: order, isLoading, error, success, refetch } = useGetOrderDetailsQuery(orderId);
+
+    const [payOrder, {isLoading: loadingPay}] = usePayOrderMutation();
+
+    const [ { isPending }, paypalDispatch] = usePayPalScriptReducer();
+
+    const { data: paypal, isLoading: loadingPayPal, error: errorPayPal } = useGetPayPalClientIdQuery();
+
+    const { userInfo } = useSelector((state) => state.auth);
+
+    useEffect(() => {
+        if(!errorPayPal && !loadingPayPal && paypal?.clientId) {
+            const loadPayPalScript = async () => {
+                paypalDispatch({
+                    type: 'resetOptions',
+                    value: {
+                        'client-id': paypal.clientId,
+                        currency: 'Rand',
+                    }
+                });
+                paypalDispatch({ type: 'setLoadingStatus', value: 'pending' });
+            }
+            loadPayPalScript();
+        }
+    }, [order, paypal]);
 
   return isLoading ? (
     <Loader />
@@ -111,8 +139,6 @@ const OrderScreen = () => {
                                 <Col>R{order.totalPrice}</Col>
                             </Row>
                         </ListGroup.Item>
-
-                        
 
                     </ListGroup>
                 </Card>

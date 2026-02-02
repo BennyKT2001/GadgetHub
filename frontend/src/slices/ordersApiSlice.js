@@ -1,4 +1,4 @@
-import { ORDERS_URL } from "../constants";
+import { ORDERS_URL, PAYPAL_CLIENT_URL } from "../constants";
 import { apiSlice } from "./apiSlice";
 
 export const ordersApiSlice = apiSlice.injectEndpoints({ //! This helps to inject endpoints into the API slice, meaning that the endpoints will be added to the API slice.
@@ -16,10 +16,24 @@ export const ordersApiSlice = apiSlice.injectEndpoints({ //! This helps to injec
                 url: `${ORDERS_URL}/${orderId}`,
             }),
             keepUnusedDataFor: 5,
-        })
+        }),
+        payOrder: builder.mutation({
+            query: ({orderId, details}) => ({
+                url: `${ORDERS_URL}/${orderId}/pay`,
+                method: 'PUT',
+                body: {...details}
+            }),
+            // invalidatesTags: ['Order']
+        }),
+        getPayPalClientId : builder.query({
+            query: () => ({
+                url: PAYPAL_CLIENT_URL,
+            }),
+            keepUnusedDataFor: 5,
+        }),
     })
 });
 
 
 export const {
-    useCreateOrderMutation, useGetOrderDetailsQuery } = ordersApiSlice;
+    useCreateOrderMutation, useGetOrderDetailsQuery, usePayOrderMutation, useGetPayPalClientIdQuery } = ordersApiSlice;

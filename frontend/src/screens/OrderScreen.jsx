@@ -32,7 +32,7 @@ const OrderScreen = () => {
                     type: 'resetOptions',
                     value: {
                         'client-id': paypal.clientId,
-                        currency: 'Rand',
+                        currency: 'USD',
                     }
                 });
                 paypalDispatch({ type: 'setLoadingStatus', value: 'pending' });
@@ -46,6 +46,44 @@ const OrderScreen = () => {
             }
         }
     }, [order, paypal, loadingPayPal, errorPayPal, paypalDispatch]);
+
+    async function onApproveTest () {
+        await payOrder({orderId, details: { payer: { email: userInfo.email }} });
+                refetch();
+                toast.success('Payement Successful')
+    };
+
+    function onError(err) {
+        toast.error(err?.data?.message || err.error);
+    };
+
+    function createOrder(data, actions) {
+        return actions.order.create({
+            purchase_units: [
+                {
+                    amount: {
+                        value: order.totalPrice.toString(),
+                    },
+                },
+            ],
+        }).then((orderId) => {
+            return orderId;
+        });
+    };
+
+    function onApprove(data, actions) {
+        return actions.order.capture().then(async function (details) {
+            try {
+                await payOrder({orderId, details});
+                refetch();
+                toast.success('Payement Successful')
+            } catch (error) {
+                toast.error(error?.data?.message || error.error);
+            }
+        });
+
+    };
+
 
   return isLoading ? (
     <Loader />
@@ -145,6 +183,24 @@ const OrderScreen = () => {
                                 <Col>R{order.totalPrice}</Col>
                             </Row>
                         </ListGroup.Item>
+
+                        {!order.isPaid && (
+                            <ListGroup.Item>
+                                { loadingPay && < Loader /> }
+
+                                { isPending ? <Loader /> : ( 
+                                    <div>
+                                        {/* <Button onClick={ onApproveTest } style={{marginBottom: '10px'}}>
+                                            Test Pay Order
+                                        </Button> */}
+                                        <div>
+                                            <PayPalButtons createOrder={createOrder} onApprove={onApprove} onError={onError}>
+
+                                            </PayPalButtons>
+                                        </div>
+                                    </div> ) }
+                            </ListGroup.Item>
+                        )}
 
                     </ListGroup>
                 </Card>

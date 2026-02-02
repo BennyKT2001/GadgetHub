@@ -30,6 +30,10 @@ app.use('/api/products', productRoutes); //! Using the product routes.
 app.use('/api/users', userRoutes); //! Using the user routes.
 app.use('/api/orders', orderRoutes);
 
+app.use('/api/config/paypal', (req, res) => res.send({
+    clientId: process.env.PAYPAL_CLIENT_ID
+}));
+
 app.use(notFound); //! Middleware for handling 404 errors.
 app.use(errorHandler); //! Middleware for handling other errors.
 

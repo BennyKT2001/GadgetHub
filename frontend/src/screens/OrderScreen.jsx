@@ -111,6 +111,9 @@ const OrderScreen = () => {
                                 <Col>R{order.totalPrice}</Col>
                             </Row>
                         </ListGroup.Item>
+
+                        
+
                     </ListGroup>
                 </Card>
             </Col>

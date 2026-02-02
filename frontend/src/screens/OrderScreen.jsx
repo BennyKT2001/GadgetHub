@@ -86,128 +86,241 @@ const OrderScreen = () => {
 
 
   return isLoading ? (
-    <Loader />
-  ) : error ? (
-    <Message variant="danger">{error?.data?.message || error.error}</Message>
-  ) : (
+        <Loader />
+    ) : error ? (
+    <Message variant="danger">
+        {error?.data?.message || error.error}
+    </Message>
+    ) : (
     <>
-      <h1>Order {order._id}</h1>
-        <Row>
+        {/* Page Title */}
+        <div className="mb-4 text-center">
+            <h2 className="fw-bold">
+                📦 Order Details
+            </h2>
+
+            <p className="text-muted">
+                Order ID: <span className="fw-semibold">{order._id}</span>
+            </p>
+        </div>
+
+        <Row className="justify-content-center mb-5">
+
+            {/* LEFT SIDE */}
             <Col md={8}>
-                <ListGroup variant='flush'>
-                    <ListGroup.Item>
-                        <h2>Shipping</h2>
-                        <p><strong>Name:</strong> {order.user.name}</p>
-                        <p><strong>Email:</strong> <a href={`mailto:${order.user.email}`}>{order.user.email}</a></p>
-                        <p>
-                            <strong>Address: </strong>
-                            {order.shippingAddress.address}, {order.shippingAddress.city}{' '}
-                            {order.shippingAddress.postalCode},{' '}
-                            {order.shippingAddress.country}
-                        </p>
-                        {order.isDelivered ? (
-                            <Message variant="success">
-                                Delivered on {order.deliveredAt}
-                            </Message>
-                        ) : (
-                            <Message variant="danger">Not Delivered</Message>
-                        )}
-                    </ListGroup.Item>
 
-                    <ListGroup.Item>
-                        <h2>Payment Method</h2>
-                        <p>
-                            <strong>Method: </strong>
-                            {order.paymentMethod}
-                        </p>
-                        {order.isPaid ? (
-                            <Message variant="success">Paid on {order.paidAt}</Message>
-                        ) : (
-                            <Message variant="danger">Not Paid</Message>
-                        )}
-                    </ListGroup.Item>
+                <Card className="shadow-sm border-0 rounded-4 mb-4">
 
-                    <ListGroup.Item>
-                        <h2>Order Items</h2>
-                        {order.orderItems.length === 0 ? (
-                            <Message>Order is empty</Message>
-                        ) : (
-                            <ListGroup variant="flush">
-                                {order.orderItems.map((item, index) => (
-                                    <ListGroup.Item key={index}>
-                                        <Row>
-                                            <Col md={1}>
-                                                <Image src={item.image} alt={item.name} fluid rounded />
-                                            </Col>
-                                            <Col>
-                                                <Link to={`/product/${item.product}`}>
-                                                    {item.name}
-                                                </Link>
-                                            </Col>
-                                            <Col md={4}>
-                                                {item.qty} x R{item.price} = R{item.qty * item.price}
-                                            </Col>
-                                        </Row>
-                                    </ListGroup.Item>
-                                ))}
-                            </ListGroup>
-                        )}
-                    </ListGroup.Item>
-                </ListGroup>
-            </Col>
-            <Col md={4}>
-                <Card>
-                    <ListGroup variant="flush">
-                        <ListGroup.Item>
-                            <h2>Order Summary</h2>
-                        </ListGroup.Item>
+                    <Card.Body>
 
-                        <ListGroup.Item>
-                            <Row>
-                                <Col>Items</Col>
-                                <Col>R{order.itemsPrice}</Col>
-                            </Row>
+                        {/* Shipping */}
+                        <div className="mb-4">
 
-                            <Row>
-                                <Col>Shipping</Col>
-                                <Col>R{order.shippingPrice}</Col>
-                            </Row>
+                            <h5 className="fw-bold mb-2">
+                                🚚 Shipping Information
+                            </h5>
 
-                            <Row>
-                                <Col>Tax</Col>
-                                <Col>R{order.taxPrice}</Col>
-                            </Row>
+                            <p className="mb-1">
+                                <strong>Name:</strong> {order.user.name}
+                            </p>
 
-                            <Row>
-                                <Col>Total</Col>
-                                <Col>R{order.totalPrice}</Col>
-                            </Row>
-                        </ListGroup.Item>
+                            <p className="mb-1">
+                                <strong>Email:</strong>{' '}
+                                <a href={`mailto:${order.user.email}`}>
+                                {order.user.email}
+                                </a>
+                            </p>
 
-                        {!order.isPaid && (
-                            <ListGroup.Item>
-                                { loadingPay && < Loader /> }
+                            <p className="mb-2 text-muted">
+                                {order.shippingAddress.address},{' '}
+                                {order.shippingAddress.city},{' '}
+                                {order.shippingAddress.postalCode},{' '}
+                                {order.shippingAddress.country}
+                            </p>
 
-                                { isPending ? <Loader /> : ( 
-                                    <div>
-                                        {/* <Button onClick={ onApproveTest } style={{marginBottom: '10px'}}>
-                                            Test Pay Order
-                                        </Button> */}
-                                        <div>
-                                            <PayPalButtons createOrder={createOrder} onApprove={onApprove} onError={onError}>
+                            {order.isDelivered ? (
+                                <Message variant="success">
+                                ✅ Delivered on {order.deliveredAt}
+                                </Message>
+                            ) : (
+                                <Message variant="danger">
+                                ❌ Not Delivered
+                                </Message>
+                            )}
 
-                                            </PayPalButtons>
-                                        </div>
-                                    </div> ) }
-                            </ListGroup.Item>
-                        )}
+                        </div>
 
-                    </ListGroup>
+                        <hr />
+
+                        {/* Payment */}
+                        <div className="mb-4">
+
+                            <h5 className="fw-bold mb-2">
+                                💳 Payment Method
+                            </h5>
+
+                            <p className="mb-2 text-muted">
+                                {order.paymentMethod}
+                            </p>
+
+                            {order.isPaid ? (
+                                <Message variant="success">
+                                ✅ Paid on {order.paidAt}
+                                </Message>
+                            ) : (
+                                <Message variant="danger">
+                                ❌ Not Paid
+                                </Message>
+                            )}
+
+                        </div>
+
+                        <hr />
+
+                        {/* Items */}
+                        <div>
+
+                            <h5 className="fw-bold mb-3">
+                                🛒 Order Items
+                            </h5>
+
+                            {order.orderItems.length === 0 ? (
+                                <Message>
+                                Order is empty
+                                </Message>
+                            ) : (
+                                <ListGroup variant="flush">
+
+                                    {order.orderItems.map((item, index) => (
+                                        <ListGroup.Item key={index} className="py-3">
+
+                                            <Row className="align-items-center">
+
+                                                <Col md={2}>
+                                                    <Image src={item.image} alt={item.name} fluid rounded className="border" />
+                                                </Col>
+
+                                                <Col md={6}>
+                                                    <Link to={`/product/${item.product}`} className="fw-semibold text-decoration-none"
+                                                        style={{ color: '#00bcd4' }} >
+                                                        {item.name}
+                                                    </Link>
+                                                </Col>
+
+                                                <Col md={4} className="text-end fw-semibold" >
+                                                    {item.qty} × R{item.price} ={' '}
+                                                    <span className="text-success">
+                                                        R{item.qty * item.price}
+                                                    </span>
+                                                </Col>
+
+                                            </Row>
+                                        </ListGroup.Item>
+                                    ))}
+
+                                </ListGroup>
+                            )}
+
+                        </div>
+
+                    </Card.Body>
+
                 </Card>
+
             </Col>
+
+            {/* RIGHT SIDE */}
+            <Col md={4}>
+
+                <Card className="shadow-lg border-0 rounded-4 sticky-top" style={{ top: '90px' }} >
+
+                    <Card.Body>
+
+                        <h5 className="fw-bold mb-4 text-center">
+                            🧾 Order Summary
+                        </h5>
+
+                        <ListGroup variant="flush">
+
+                            <ListGroup.Item className="border-0 px-0">
+                                <Row>
+                                    <Col>Items</Col>
+                                    <Col className="text-end">
+                                        R{order.itemsPrice}
+                                    </Col>
+                                </Row>
+                            </ListGroup.Item>
+
+                            <ListGroup.Item className="border-0 px-0">
+                                <Row>
+                                    <Col>Shipping</Col>
+                                    <Col className="text-end">
+                                        R{order.shippingPrice}
+                                    </Col>
+                                </Row>
+                            </ListGroup.Item>
+
+                            <ListGroup.Item className="border-0 px-0">
+                                <Row>
+                                    <Col>Tax</Col>
+                                    <Col className="text-end">
+                                        R{order.taxPrice}
+                                    </Col>
+                                </Row>
+                            </ListGroup.Item>
+
+                            <hr />
+
+                            <ListGroup.Item className="border-0 px-0">
+                                <Row className="fw-bold fs-5">
+                                    <Col>Total</Col>
+                                    <Col className="text-end text-success">
+                                        R{order.totalPrice}
+                                    </Col>
+                                </Row>
+                            </ListGroup.Item>
+
+                            {/* PayPal Section */}
+                            {!order.isPaid && (
+                                <ListGroup.Item className="border-0 px-0 mt-3">
+
+                                    {loadingPay && (
+                                        <div className="text-center">
+                                            <Loader />
+                                        </div>
+                                    )}
+
+                                    {isPending ? (
+                                        <Loader />
+                                    ) : (
+                                        <div className="mt-2">
+
+                                            <p className="text-center text-muted mb-2">
+                                                🔒 Secure payment via PayPal
+                                            </p>
+
+                                            <PayPalButtons createOrder={createOrder} onApprove={onApprove} onError={onError}
+                                                style={{ layout: 'vertical', color: 'blue', shape: 'pill', label: 'pay', }} />
+
+                                        </div>
+                                    )}
+
+                                </ListGroup.Item>
+                            )}
+
+                        </ListGroup>
+
+                    </Card.Body>
+
+                </Card>
+
+            </Col>
+
         </Row>
     </>
-  )
+);
+
+  
 }
 
 export default OrderScreen

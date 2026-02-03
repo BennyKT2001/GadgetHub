@@ -26,15 +26,14 @@ export const usersApiSlice = apiSlice.injectEndpoints({
             }),
         }),
 
-        // getUserDetails: builder.query({
-        //     query: (userId) => ({
-        //         url: `${USERS_URL}/${userId}`,
-        //     }),
-        //     keepUnusedDataFor: 5,
-        // })
+        profile: builder.mutation({ //! This will be used to get the user profile by sending a GET request to the profile endpoint
+            query: (data) => ({
+                url: `${USERS_URL}/profile`,
+                method: 'PUT',
+                body: data,
+            }),
+        }),
     }),
 });
 
-export const { useLoginMutation, useLogoutMutation, useRegisterMutation } = usersApiSlice;
-
-// `${USERS_URL}/auth`,
+export const { useLoginMutation, useLogoutMutation, useRegisterMutation, useProfileMutation } = usersApiSlice;

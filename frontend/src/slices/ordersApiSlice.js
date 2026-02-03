@@ -31,9 +31,21 @@ export const ordersApiSlice = apiSlice.injectEndpoints({ //! This helps to injec
             }),
             keepUnusedDataFor: 5,
         }),
+
+        getMyOrders: builder.query({
+            query: () => ({
+                url: `${ORDERS_URL}/myorders`,
+            }),
+            keepUnusedDataFor: 5,
+        }),
     })
 });
 
 
 export const {
-    useCreateOrderMutation, useGetOrderDetailsQuery, usePayOrderMutation, useGetPayPalClientIdQuery } = ordersApiSlice;
+    useCreateOrderMutation, 
+    useGetOrderDetailsQuery, 
+    usePayOrderMutation, 
+    useGetPayPalClientIdQuery, 
+    useGetMyOrdersQuery 
+} = ordersApiSlice;

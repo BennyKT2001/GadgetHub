@@ -18,6 +18,9 @@ import PlaceOrderScreen from './screens/PlaceOrderScreen.jsx'
 import OrderScreen from './screens/OrderScreen.jsx'
 import { PayPalScriptProvider } from '@paypal/react-paypal-js'
 import ProfileScreen from './screens/ProfileScreen.jsx'
+import AdminRoute from './components/AdminRoute.jsx'
+import OrderListScreen from './screens/admin/OrderListScreen.jsx'
+
 
 
 const router = createBrowserRouter(
@@ -36,6 +39,11 @@ const router = createBrowserRouter(
         <Route path="/order/:id" element={<OrderScreen />} />
         <Route path="/profile" element={<ProfileScreen />} />
       </Route>
+
+      <Route path="" element={<AdminRoute />}>
+        <Route path="/admin/orderlist" element={<OrderListScreen />} />
+      </Route>
+
     </Route>
   )
 )

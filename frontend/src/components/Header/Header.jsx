@@ -151,6 +151,33 @@ const Header = () => {
                 </LinkContainer>
               )}
 
+              {/* Admin */}
+              {userInfo && userInfo.isAdmin && (
+                <NavDropdown
+                  title={
+                    <span className="fw-semibold">
+                      <FaUser className="me-1" />
+                      Admin
+                    </span>
+                  }
+                  id="adminmenu"
+                  menuVariant="dark"
+                  align="end"
+                >
+                  <LinkContainer to="/admin/userlist">
+                    <NavDropdown.Item>Users</NavDropdown.Item>
+                  </LinkContainer>
+
+                  <LinkContainer to="/admin/productlist">
+                    <NavDropdown.Item>Products</NavDropdown.Item>
+                  </LinkContainer>
+
+                  <LinkContainer to="/admin/orderlist">
+                    <NavDropdown.Item>Orders</NavDropdown.Item>
+                  </LinkContainer>
+                </NavDropdown>
+              )}
+
             </Nav>
           </Navbar.Collapse>
 

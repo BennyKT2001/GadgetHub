@@ -4,11 +4,10 @@ import { Row, Col, Button, Image, Card, ListGroup, Form, ListGroupItem} from 're
 import Message from '../components/Message'
 import Loader from '../components/Loader'
 import { useDispatch, useSelector } from 'react-redux'
-import { useGetOrderDetailsQuery, useGetPayPalClientIdQuery, usePayOrderMutation } from '../slices/ordersApiSlice'
+import { useDeliverOrderMutation, useGetOrderDetailsQuery, useGetPayPalClientIdQuery, usePayOrderMutation } from '../slices/ordersApiSlice'
 import { PayPalButtons, usePayPalScriptReducer } from '@paypal/react-paypal-js'
 import { toast } from 'react-toastify'
 import { useEffect } from 'react'
-
 
 
 const OrderScreen = () => {
@@ -18,6 +17,8 @@ const OrderScreen = () => {
     const { data: order, isLoading, error, success, refetch } = useGetOrderDetailsQuery(orderId);
 
     const [payOrder, {isLoading: loadingPay}] = usePayOrderMutation();
+
+    const [deliverOrder, {isLoading: loadingDeliver}] = useDeliverOrderMutation();
 
     const [ { isPending }, paypalDispatch] = usePayPalScriptReducer();
 
@@ -47,11 +48,11 @@ const OrderScreen = () => {
         }
     }, [order, paypal, loadingPayPal, errorPayPal, paypalDispatch]);
 
-    async function onApproveTest () {
-        await payOrder({orderId, details: { payer: { email: userInfo.email }} });
-                refetch();
-                toast.success('Payement Successful')
-    };
+    // async function onApproveTest () {
+    //     await payOrder({orderId, details: { payer: { email: userInfo.email }} });
+    //             refetch();
+    //             toast.success('Payement Successful')
+    // };
 
     function onError(err) {
         toast.error(err?.data?.message || err.error);
@@ -83,6 +84,16 @@ const OrderScreen = () => {
         });
 
     };
+
+    const deliverOrderHandler = async () => {
+        try {
+            await deliverOrder(orderId);
+            refetch();
+            toast.success('Order Delivered');
+        } catch (error) {
+            toast.error(error?.data?.message || error.error);
+        }
+    }
 
 
   return isLoading ? (
@@ -305,6 +316,15 @@ const OrderScreen = () => {
                                         </div>
                                     )}
 
+                                </ListGroup.Item>
+                            )}
+
+                            {loadingDeliver && <Loader />}
+                            {userInfo && userInfo.isAdmin && order.isPaid && !order.isDelivered && (
+                                <ListGroup.Item className="border-0 px-0 mt-3">
+                                    <Button type="button" className="btn btn-success w-100" onClick={deliverOrderHandler}>
+                                        Mark As Delivered
+                                    </Button>
                                 </ListGroup.Item>
                             )}
 

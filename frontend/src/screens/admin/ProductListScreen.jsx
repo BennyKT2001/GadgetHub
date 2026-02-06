@@ -4,15 +4,30 @@ import { FaEdit, FaTimes, FaTrash } from 'react-icons/fa'
 import { LinkContainer } from 'react-router-bootstrap'
 import Message from '../../components/Message'
 import Loader from '../../components/Loader'
-import { useGetProductsQuery } from '../../slices/productsApiSlice'
+import { useCreateProductMutation, useGetProductsQuery } from '../../slices/productsApiSlice'
+import { toast } from 'react-toastify'
 
 const ProductListScreen = () => {
 
-    const { data: products, isLoading, error } = useGetProductsQuery()
+    const { data: products, isLoading, error, refetch } = useGetProductsQuery();
+
+    const [ createProduct, { isLoading: loadingCreate, error: errorCreate } ] = useCreateProductMutation();
 
     const deleteHandler = async (id) => {
         console.log('delete', id);
-    }
+    };
+
+    const createProductHandler = async () => {
+        if (window.confirm('Are you sure you want to create a new product?')) {
+            try {
+                await createProduct({});
+                refetch();
+                toast.success('Product Successfully Created');
+            } catch (error) {
+                toast.error(error?.data?.message || error.error);
+            }
+        }
+    };
     
 
   return (
@@ -22,13 +37,15 @@ const ProductListScreen = () => {
                 <h1>Products</h1>
             </Col>
             <Col className='text-end'>
-                <LinkContainer to='/admin/product/create'>
-                    <Button className='my-3'>
+                {/* <LinkContainer to='/admin/product/create'> */}
+                    <Button className='my-3' onClick={createProductHandler}>
                         <FaEdit /> Create Product
                     </Button>
-                </LinkContainer>
+                {/* </LinkContainer> */}
             </Col>
         </Row>
+
+        {loadingCreate && <Loader />}
 
         {isLoading ? <Loader /> : error ? <Message variant='danger'>{error?.data?.message || error.error}</Message> : (
             <>

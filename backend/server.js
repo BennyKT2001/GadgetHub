@@ -1,3 +1,4 @@
+import path from 'path';
 import express from 'express';
 import dotenv from 'dotenv';
 dotenv.config(); //! Load environment variables from .env file.
@@ -7,6 +8,7 @@ import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import userRoutes from './routes/userRoutes.js';
 import orderRoutes from './routes/orderRoutes.js'
 import cookieParser from 'cookie-parser'; //! middleware to parse cookies from incoming requests and attach them to req.cookies...
+import uploadRoutes from './routes/uploadRoutes.js';
 
 
 
@@ -30,9 +32,17 @@ app.use('/api/products', productRoutes); //! Using the product routes.
 app.use('/api/users', userRoutes); //! Using the user routes.
 app.use('/api/orders', orderRoutes);
 
+app.use('/api/uploads', uploadRoutes);
+
+
+
 app.use('/api/config/paypal', (req, res) => res.send({
     clientId: process.env.PAYPAL_CLIENT_ID
 }));
+
+const __dirname = path.resolve();
+app.use('/uploads', express.static(path.join(__dirname, '/uploads')));
+
 
 app.use(notFound); //! Middleware for handling 404 errors.
 app.use(errorHandler); //! Middleware for handling other errors.

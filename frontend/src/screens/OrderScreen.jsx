@@ -3,7 +3,7 @@ import { Link, useParams} from 'react-router-dom'
 import { Row, Col, Button, Image, Card, ListGroup, Form, ListGroupItem} from 'react-bootstrap'
 import Message from '../components/Message'
 import Loader from '../components/Loader'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { useDeliverOrderMutation, useGetOrderDetailsQuery, useGetPayPalClientIdQuery, usePayOrderMutation } from '../slices/ordersApiSlice'
 import { PayPalButtons, usePayPalScriptReducer } from '@paypal/react-paypal-js'
 import { toast } from 'react-toastify'
@@ -14,7 +14,7 @@ const OrderScreen = () => {
 
     const { id: orderId } = useParams();
 
-    const { data: order, isLoading, error, success, refetch } = useGetOrderDetailsQuery(orderId);
+    const { data: order, isLoading, error, refetch } = useGetOrderDetailsQuery(orderId);
 
     const [payOrder, {isLoading: loadingPay}] = usePayOrderMutation();
 

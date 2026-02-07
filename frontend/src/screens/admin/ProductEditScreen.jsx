@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import Message from '../../components/Message'
 import Loader from '../../components/Loader'
 import { toast } from 'react-toastify'
-import { useGetProductDetailsQuery, useUpdateProductMutation } from '../../slices/productsApiSlice'
+import { useGetProductDetailsQuery, useUpdateProductMutation, useUploadProductImageMutation } from '../../slices/productsApiSlice'
 import FormContainer from '../../components/FormContainer'
 
 const ProductEditScreen = () => {
@@ -21,6 +21,8 @@ const ProductEditScreen = () => {
     const { data: product, isLoading, refetch, error } = useGetProductDetailsQuery(productId);
     
     const [updateProduct, { isLoading: loadingUpdate }] = useUpdateProductMutation();
+
+    const [uploadProductImage, { isLoading: loadingUpload }] = useUploadProductImageMutation();
 
     const navigate = useNavigate();
 
@@ -58,6 +60,20 @@ const ProductEditScreen = () => {
             toast.success('Product updated successfully');
             refetch();
             navigate('/admin/productlist');
+        }
+    };
+
+
+    const uploadFileHandler = async (e) => {
+        const formData = new FormData();
+        formData.append('image', e.target.files[0]);
+
+        try {
+            const res = await uploadProductImage(formData).unwrap();
+            toast.success(res.message);
+            setImage(res.image);
+        } catch (error) {
+            toast.error(error?.data?.message || error.error);
         }
     };
 
@@ -99,8 +115,9 @@ const ProductEditScreen = () => {
                             type='text'
                             placeholder='Enter image url'
                             value={image}
-                            onChange={(e) => setImage(e.target.value)}
+                            onChange={(e) => setImage }
                         ></Form.Control>
+                        <Form.Control type='file' label='Choose File' onChange={ uploadFileHandler }></Form.Control>
                     </Form.Group>
 
                     <Form.Group controlId='brand' className='my-3'>

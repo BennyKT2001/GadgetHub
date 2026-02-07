@@ -34,10 +34,11 @@ const upload = multer({
 
 
 router.post('/', upload.single('image'), (req, res) => {
-res.send({
-    message: 'Image uploaded successfully',
-    image: `uploads/${req.file.filename}`
-});
+    res.send({
+        message: 'Image uploaded successfully',
+        image: `/${req.file.path}`,
+        // image: `/uploads/${req.file.filename}`
+    });
 });
 
 

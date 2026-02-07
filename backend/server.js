@@ -32,7 +32,7 @@ app.use('/api/products', productRoutes); //! Using the product routes.
 app.use('/api/users', userRoutes); //! Using the user routes.
 app.use('/api/orders', orderRoutes);
 
-app.use('/api/uploads', uploadRoutes);
+app.use('/api/upload', uploadRoutes);
 
 
 

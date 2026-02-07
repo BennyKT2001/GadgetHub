@@ -1,4 +1,5 @@
 // import { createProduct } from "../../../backend/controllers/productController";
+// import { deleteProduct } from "../../../backend/controllers/productController";
 import { PRODUCTS_URL, UPLOAD_URL } from "../constants";
 import { apiSlice } from "./apiSlice";
 
@@ -41,7 +42,19 @@ export const productsApiSlice = apiSlice.injectEndpoints({
                 url: `${UPLOAD_URL}`,
                 method: 'POST',
                 body: data,
+                // headers: {
+                //     'Content-Type': 'multipart/form-data', ${BASE_URL}/${UPLOAD_URL}
+                // },
+                formData: true
             }),
+        }),
+
+        deleteProduct: builder.mutation({
+            query: (productId) => ({
+                url: `${PRODUCTS_URL}/${productId}`,
+                method: 'DELETE',
+            }),
+            invalidatesTags: ['Product'],
         }),
     }),
 });
@@ -50,5 +63,6 @@ export const { useGetProductsQuery,
     useGetProductDetailsQuery,
     useCreateProductMutation,
     useUpdateProductMutation,
-    useUploadProductImageMutation
+    useUploadProductImageMutation,
+    useDeleteProductMutation
 } = productsApiSlice;

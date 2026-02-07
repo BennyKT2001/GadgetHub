@@ -26,6 +26,21 @@ const ProductEditScreen = () => {
 
     const navigate = useNavigate();
 
+    const uploadFileHandler = async (e) => {
+        const formData = new FormData();
+        formData.append('image', e.target.files[0]);
+
+        try {
+            const result = await uploadProductImage(formData).unwrap();
+            toast.success(result.message);
+            setImage(result.image);
+            console.log(result);
+        } catch (err) {
+            toast.error(err?.data?.message || err.error);
+        }
+
+    };
+
     useEffect(() => {
         if (product) {
             setName(product.name);
@@ -64,19 +79,6 @@ const ProductEditScreen = () => {
     };
 
 
-    const uploadFileHandler = async (e) => {
-        const formData = new FormData();
-        formData.append('image', e.target.files[0]);
-
-        try {
-            const res = await uploadProductImage(formData).unwrap();
-            toast.success(res.message);
-            setImage(res.image);
-        } catch (error) {
-            toast.error(error?.data?.message || error.error);
-        }
-    };
-
   return (
     <>
         <Link to='/admin/productlist' className='btn btn-light my-3'>
@@ -111,12 +113,11 @@ const ProductEditScreen = () => {
 
                     <Form.Group controlId='image' className='my-3'>
                         <Form.Label>Image</Form.Label>
-                        <Form.Control
-                            type='text'
+                        <Form.Control type='text'
                             placeholder='Enter image url'
                             value={image}
-                            onChange={(e) => setImage }
-                        ></Form.Control>
+                            onChange={ (e) => setImage(e.target.value) } >
+                        </Form.Control>
                         <Form.Control type='file' label='Choose File' onChange={ uploadFileHandler }></Form.Control>
                     </Form.Group>
 

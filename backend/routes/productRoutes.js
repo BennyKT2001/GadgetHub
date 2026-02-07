@@ -2,7 +2,7 @@ import express from 'express';
 const router = express.Router();
 // import asyncHandler from '../middleware/asyncHandler.js';
 // import Product from '../models/productModel.js';
-import { getProducts, getProductById, createProduct, updateProduct } from '../controllers/productController.js';
+import { getProducts, getProductById, createProduct, updateProduct, deleteProduct } from '../controllers/productController.js';
 import { protect, admin } from '../middleware/authMiddleware.js';
 
 
@@ -27,5 +27,11 @@ router.post('/', protect, admin, createProduct);
 //@ desc    Update a product
 //@ access  Private/Admin
 router.put('/:id', protect, admin, updateProduct);
+
+
+//@ route   DELETE /api/products/:id
+//@ desc    Delete a product
+//@ access  Private/Admin
+router.delete('/:id', protect, admin, deleteProduct);
 
 export default router;

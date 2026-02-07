@@ -1,29 +1,29 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, RouterProvider, Route, createRoutesFromElements } from 'react-router-dom'
-import { Provider } from 'react-redux'
-import store from './store.js'
-import './assets/styles/bootstrap.custom.css'
-import './index.css'
-import App from './App.jsx'
-import HomeScreen from './screens/HomeScreen.jsx'
-import ProductDetails from './components/Products/ProductDetails.jsx'
-import CartScreen from './screens/cartScreen.jsx'
-import LoginScreen from './screens/auth/LoginScreen.jsx'
-import RegisterScreen from './screens/auth/RegisterScreen.jsx'
-import ShippingScreen from './screens/ShippingScreen.jsx'
-import PrivateRoute from './components/PrivateRoute.jsx'
-import PaymentScreen from './screens/PaymentScreen.jsx'
-import PlaceOrderScreen from './screens/PlaceOrderScreen.jsx'
-import OrderScreen from './screens/OrderScreen.jsx'
-import { PayPalScriptProvider } from '@paypal/react-paypal-js'
-import ProfileScreen from './screens/ProfileScreen.jsx'
-import AdminRoute from './components/AdminRoute.jsx'
-import OrderListScreen from './screens/admin/OrderListScreen.jsx'
-import ProductListScreen from './screens/admin/ProductListScreen.jsx'
-import ProductEditScreen from './screens/admin/ProductEditScreen.jsx'
-import UserListScreen from './screens/admin/UserListScreen.jsx'
-
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { createBrowserRouter, RouterProvider, Route, createRoutesFromElements } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import store from './store.js';
+import './assets/styles/bootstrap.custom.css';
+import './index.css';
+import App from './App.jsx';
+import HomeScreen from './screens/HomeScreen.jsx';
+import ProductDetails from './components/Products/ProductDetails.jsx';
+import CartScreen from './screens/cartScreen.jsx';
+import LoginScreen from './screens/auth/LoginScreen.jsx';
+import RegisterScreen from './screens/auth/RegisterScreen.jsx';
+import ShippingScreen from './screens/ShippingScreen.jsx';
+import PrivateRoute from './components/PrivateRoute.jsx';
+import PaymentScreen from './screens/PaymentScreen.jsx';
+import PlaceOrderScreen from './screens/PlaceOrderScreen.jsx';
+import OrderScreen from './screens/OrderScreen.jsx';
+import { PayPalScriptProvider } from '@paypal/react-paypal-js';
+import ProfileScreen from './screens/ProfileScreen.jsx';
+import AdminRoute from './components/AdminRoute.jsx';
+import OrderListScreen from './screens/admin/OrderListScreen.jsx';
+import ProductListScreen from './screens/admin/ProductListScreen.jsx';
+import ProductEditScreen from './screens/admin/ProductEditScreen.jsx';
+import UserListScreen from './screens/admin/UserListScreen.jsx';
+import UserEditScreen from './screens/admin/UserEditScreen.jsx';
 
 
 const router = createBrowserRouter(
@@ -48,6 +48,7 @@ const router = createBrowserRouter(
         <Route path="/admin/productlist" element={<ProductListScreen />} />
         <Route path="/admin/product/:id/edit" element={<ProductEditScreen />} />
         <Route path="/admin/userlist" element={<UserListScreen />} />
+        <Route path="/admin/user/:id/edit" element={<UserEditScreen />} />
       </Route>
 
     </Route>

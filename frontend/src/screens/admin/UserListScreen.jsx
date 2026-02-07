@@ -4,15 +4,25 @@ import { Table, Button } from 'react-bootstrap'
 import { FaTrash, FaTimes, FaEdit, FaCheck } from 'react-icons/fa'
 import Loader from '../../components/Loader'
 import Message from '../../components/Message'
-import { useGetUsersQuery } from '../../slices/usersApiSlice'
-
+import { useDeleteUserMutation, useGetUsersQuery } from '../../slices/usersApiSlice'
+import { toast } from 'react-toastify'
 
 const UserListScreen = () => {
 
   const { data: users, refetch, isLoading, error } = useGetUsersQuery();
 
+  const [ deleteUser, { isLoading: loadingDelete, error: errorDelete } ] = useDeleteUserMutation();
+
   const deleteUserHandler = async (id) => {
-    console.log('delete user', id);
+    if (window.confirm('Are you sure you want to delete this user?')) {
+        try {
+            await deleteUser(id);
+            refetch();
+            toast.success('User Successfully Deleted');
+        } catch (error) {
+            toast.error(error?.data?.message || error.error);
+        }
+    }
   }
 
   return (
@@ -20,6 +30,9 @@ const UserListScreen = () => {
       <h1>
         Users
       </h1>
+
+      { loadingDelete && <Loader /> }
+      { errorDelete && <Message variant='danger'>{errorDelete}</Message> }
 
       { isLoading ? <Loader /> : error ? <Message variant='danger'>{error}</Message> : (
         

@@ -33,7 +33,15 @@ export const usersApiSlice = apiSlice.injectEndpoints({
                 body: data,
             }),
         }),
+
+        getUsers: builder.query({ //! This will be used to get all users by sending a GET request to the users endpoint
+            query: () => ({
+                url: `${USERS_URL}`,
+            }),
+            providesTags: ['User'],
+            keepUnusedDataFor: 5,
+        }),
     }),
 });
 
-export const { useLoginMutation, useLogoutMutation, useRegisterMutation, useProfileMutation } = usersApiSlice;
+export const { useLoginMutation, useLogoutMutation, useRegisterMutation, useProfileMutation, useGetUsersQuery } = usersApiSlice;

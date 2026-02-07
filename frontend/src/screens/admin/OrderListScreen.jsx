@@ -10,7 +10,7 @@ import Message from '../../components/Message'
 const OrderListScreen = () => {
 
   const { data: orders, isLoading, error } = useGetOrdersQuery();
-  console.log(orders);
+  // console.log(orders);
 
   return (
     <>

@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useLogoutMutation } from '../../slices/usersApiSlice'
 import { logout } from '../../slices/authSlice.js'
 import { useNavigate } from 'react-router-dom'
+import SearchBox from '../SearchBox.jsx'
 
 
 const Header = () => {
@@ -76,6 +77,8 @@ const Header = () => {
 
             {/* Right Side */}
             <Nav className="ms-auto align-items-center gap-3">
+
+              <SearchBox />
 
               {/* Cart */}
               <LinkContainer to="/cart">

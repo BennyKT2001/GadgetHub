@@ -10,11 +10,20 @@ export const getProducts = asyncHandler(async (req, res) => {
     const pageSize = 4;
     const page = Number(req.query.pageNumber) || 1;
 
+    const keyword = req.query.keyword
+        ? {
+            name: {
+                $regex: req.query.keyword,
+                $options: 'i',
+            }
+        } : {};
+
+
     //! Get count of all products.
-    const count = await Product.countDocuments();
+    const count = await Product.countDocuments({ ...keyword });
 
 
-    const products = await Product.find({})
+    const products = await Product.find({...keyword })
         .limit(pageSize) //! Limit the number of products
         .skip(pageSize * (page - 1)); //! Skip products based on the page number
     res.status(200).json({ products, page, pages: Math.ceil(count / pageSize) }); //! Send the products, page number, and number of pages.

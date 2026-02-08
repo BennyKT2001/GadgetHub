@@ -5,7 +5,7 @@ import Products from '../components/Products/Products.jsx'
 import { useGetProductsQuery } from '../slices/productsApiSlice';
 import Loader from '../components/Loader.jsx';
 import Message from '../components/Message.jsx';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import Paginate from '../components/Paginate.jsx';
 // import { useEffect, useState } from 'react'
 // import axios from 'axios'
@@ -13,12 +13,16 @@ import Paginate from '../components/Paginate.jsx';
 
 const HomeScreen = () => {
 
-    const { pageNumber } = useParams();
+    const { pageNumber, keyword } = useParams();
 
-    const { data, isLoading, error } = useGetProductsQuery({pageNumber});
+    const { data, isLoading, error } = useGetProductsQuery({keyword, pageNumber});
 
   return (
+
     <>
+
+    {keyword && (<Link to='/' className='btn btn-light mb-4'>Go Back</Link>)}
+
         {isLoading ? (
             <Loader />
         ) : error ? (<Message variant='danger'>{error?.data?.message || error.error}</Message>) : (
@@ -33,7 +37,7 @@ const HomeScreen = () => {
                         </Col>
                     ))}
                 </Row>
-                <Paginate pages={data.pages} page={data.page} />
+                <Paginate pages={data.pages} page={data.page} keyword={keyword ? keyword : ''} />
             </Container>        
         </>
     )}

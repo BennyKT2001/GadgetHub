@@ -56,6 +56,23 @@ export const productsApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ['Product'],
         }),
+
+        createReview: builder.mutation({
+            query: (data) => ({
+                url: `${PRODUCTS_URL}/${data.productId}/reviews`,
+                method: 'POST',
+                body: {...data}, /* data */
+            }),
+            invalidatesTags: ['Product'],
+        }),
+
+        deleteReview: builder.mutation({
+            query: (data) => ({
+                url: `${PRODUCTS_URL}/${data.productId}/reviews/${data.reviewId}`,
+                method: 'DELETE',
+            }),
+            invalidatesTags: ['Product'],
+        }),
     }),
 });
 
@@ -64,5 +81,7 @@ export const { useGetProductsQuery,
     useCreateProductMutation,
     useUpdateProductMutation,
     useUploadProductImageMutation,
-    useDeleteProductMutation
+    useDeleteProductMutation,
+    useCreateReviewMutation,
+    useDeleteReviewMutation
 } = productsApiSlice;

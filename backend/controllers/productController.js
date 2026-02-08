@@ -144,4 +144,14 @@ export const createProductReview = asyncHandler(async (req, res) => {
     }
 });
 
+
+//@desc    Get top rated products
+//@route   GET /api/products/top
+//@access  Public
+export const getTopProducts = asyncHandler(async (req, res) => {
+    const products = await Product.find({}).sort({ rating: -1 }).limit(3);
+
+    res.status(200).json(products);
+})
+
 //! This above code defines two controller functions for handling product-related requests in an Express.js application. Both functions are wrapped with the asyncHandler middleware to ensure that any errors occurring during asynchronous operations are properly caught and passed to the error-handling middleware.

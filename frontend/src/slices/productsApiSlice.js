@@ -77,6 +77,13 @@ export const productsApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ['Product'],
         }),
+
+        getToProducts: builder.query({
+            query: () => ({
+                url: `${PRODUCTS_URL}/top`,
+            }),
+            keepUnusedDataFor: 5,
+        }),
     }),
 });
 
@@ -87,5 +94,6 @@ export const { useGetProductsQuery,
     useUploadProductImageMutation,
     useDeleteProductMutation,
     useCreateReviewMutation,
-    useDeleteReviewMutation
+    useDeleteReviewMutation,
+    useGetToProductsQuery
 } = productsApiSlice;

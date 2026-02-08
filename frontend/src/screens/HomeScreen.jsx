@@ -6,6 +6,7 @@ import { useGetProductsQuery } from '../slices/productsApiSlice';
 import Loader from '../components/Loader.jsx';
 import Message from '../components/Message.jsx';
 import { useParams } from 'react-router-dom';
+import Paginate from '../components/Paginate.jsx';
 // import { useEffect, useState } from 'react'
 // import axios from 'axios'
 
@@ -32,6 +33,7 @@ const HomeScreen = () => {
                         </Col>
                     ))}
                 </Row>
+                <Paginate pages={data.pages} page={data.page} />
             </Container>        
         </>
     )}

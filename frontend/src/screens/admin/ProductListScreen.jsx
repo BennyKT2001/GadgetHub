@@ -6,10 +6,15 @@ import Message from '../../components/Message'
 import Loader from '../../components/Loader'
 import { useCreateProductMutation, useDeleteProductMutation, useGetProductsQuery } from '../../slices/productsApiSlice'
 import { toast } from 'react-toastify'
+import Paginate from '../../components/Paginate'
+import { useParams } from 'react-router-dom'
+
 
 const ProductListScreen = () => {
 
-    const { data: products, isLoading, error, refetch } = useGetProductsQuery();
+    const { pageNumber } = useParams();
+
+    const { data, isLoading, error, refetch } = useGetProductsQuery({pageNumber});
 
     const [ createProduct, { isLoading: loadingCreate, error: errorCreate } ] = useCreateProductMutation();
 
@@ -48,6 +53,7 @@ const ProductListScreen = () => {
             </Col>
             <Col className='text-end'>
                 {/* <LinkContainer to='/admin/product/create'> */}
+                {errorCreate && <Message variant='danger'>{errorCreate?.data?.message || errorCreate.error}</Message>}
                     <Button className='my-3' onClick={createProductHandler}>
                         <FaEdit /> Create Product
                     </Button>
@@ -76,7 +82,7 @@ const ProductListScreen = () => {
                     </thead>
 
                     <tbody>
-                        {products.map((product) => (
+                        {data.products.map((product) => (
                             <tr key={product._id}>
                                 <td>{product._id}</td>
                                 <td>{product.name}</td>
@@ -90,6 +96,7 @@ const ProductListScreen = () => {
                                         </Button>
                                     </LinkContainer>
 
+                                    {errorDelete && <Message variant='danger'>{errorDelete?.data?.message || errorDelete.error}</Message>}
                                     <Button variant='danger' className='btn-sm' onClick={() => deleteHandler(product._id)}>
                                         <FaTrash style={{color: 'white'}} />
                                     </Button>
@@ -98,6 +105,8 @@ const ProductListScreen = () => {
                         ))}
                     </tbody>
                 </Table>
+
+                <Paginate pages={data.pages} page={data.page} isAdmin={true} />
             </>
         )}
     </>

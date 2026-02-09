@@ -353,3 +353,105 @@ input:focus {
         max-height: 60px;
     }
 }
+
+
+/* SHIPPING SCREEN */
+
+.shipping-card {
+    border-radius: 18px;
+    border: none;
+    background: #f8fafc; /* light, gadget-store friendly background */
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.shipping-title {
+    font-weight: 700;
+    color: #020617;
+    text-align: center;
+}
+
+.shipping-card .form-label {
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.shipping-card .form-control {
+    border-radius: 12px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    transition: all 0.2s ease-in-out;
+}
+
+.shipping-card .form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.shipping-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border: none;
+    color: #fff;
+}
+
+.shipping-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .shipping-card {
+        padding: 20px 15px;
+    }
+}
+
+
+
+/* PAYMENT SCREEN */
+
+.payment-card {
+    border-radius: 18px;
+    border: none;
+    background: #f8fafc; /* subtle light background matching ShippingScreen */
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.payment-title {
+    font-weight: 700;
+    color: #020617;
+    text-align: center;
+}
+
+.payment-radio {
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.payment-radio input[type="radio"] {
+    accent-color: #2563eb; /* blue accent for modern look */
+}
+
+.payment-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border: none;
+    color: #fff;
+    transition: all 0.2s ease-in-out;
+}
+
+.payment-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .payment-card {
+        padding: 20px 15px;
+    }
+}

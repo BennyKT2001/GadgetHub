@@ -64,3 +64,94 @@ input:focus {
 .btn:active {
     box-shadow: none !important;
 }
+
+
+/* PRODUCT CAROUSEL Carousel container */
+.carousel {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Image wrapper */
+.carousel-image-wrapper {
+    position: relative;
+    height: 380px;
+    background: linear-gradient(
+        135deg,
+        #0f172a,   /* Slate / navy */
+        #020617    /* Deep tech dark */
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Image */
+.carousel-image {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    padding: 20px;
+    z-index: 1;
+}
+
+/* Soft overlay */
+.carousel-image-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(2, 6, 23, 0.6),
+        rgba(2, 6, 23, 0.2)
+    );
+    z-index: 0;
+}
+
+/* Caption */
+.carousel-caption-custom {
+    bottom: 8%;
+    z-index: 2;
+    text-align: center;
+}
+
+/* Title */
+.carousel-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+/* Price badge */
+.carousel-price {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(6px);
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-top: 0.6rem;
+}
+
+/* Link reset */
+.carousel-link {
+    text-decoration: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .carousel-image-wrapper {
+        height: 260px;
+    }
+
+    .carousel-title {
+        font-size: 1.4rem;
+    }
+
+    .carousel-caption-custom {
+        bottom: 6%;
+    }
+}

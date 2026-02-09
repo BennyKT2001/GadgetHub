@@ -1,75 +1,140 @@
 import React from 'react'
 import { LinkContainer } from 'react-router-bootstrap'
-import { Table, Button } from 'react-bootstrap'
-import { FaTrash, FaTimes, FaEdit, FaCheck } from 'react-icons/fa'
+import { Table, Button, Card } from 'react-bootstrap'
+import { FaTrash, FaTimes, FaEdit, FaCheck, FaUsers } from 'react-icons/fa'
 import Loader from '../../components/Loader'
 import Message from '../../components/Message'
-import { useDeleteUserMutation, useGetUsersQuery } from '../../slices/usersApiSlice'
+import {
+  useDeleteUserMutation,
+  useGetUsersQuery,
+} from '../../slices/usersApiSlice'
 import { toast } from 'react-toastify'
 
 const UserListScreen = () => {
+  const {
+    data: users = [],
+    refetch,
+    isLoading,
+    error,
+  } = useGetUsersQuery()
 
-  const { data: users, refetch, isLoading, error } = useGetUsersQuery();
-
-  const [ deleteUser, { isLoading: loadingDelete, error: errorDelete } ] = useDeleteUserMutation();
+  const [
+    deleteUser,
+    { isLoading: loadingDelete, error: errorDelete },
+  ] = useDeleteUserMutation()
 
   const deleteUserHandler = async (id) => {
     if (window.confirm('Are you sure you want to delete this user?')) {
-        try {
-            await deleteUser(id);
-            refetch();
-            toast.success('User Successfully Deleted');
-        } catch (error) {
-            toast.error(error?.data?.message || error.error);
-        }
+      try {
+        await deleteUser(id).unwrap()
+        toast.success('User successfully deleted')
+        refetch()
+      } catch (err) {
+        toast.error(err?.data?.message || err.error)
+      }
     }
   }
 
   return (
     <>
-      <h1>
-        Users
-      </h1>
+      {/* Header */}
+      <div className="d-flex align-items-center mb-4">
+        <FaUsers size={28} className="me-2 text-primary" />
+        <h1 className="mb-0 fw-bold">Users</h1>
+      </div>
 
-      { loadingDelete && <Loader /> }
-      { errorDelete && <Message variant='danger'>{errorDelete}</Message> }
+      {loadingDelete && <Loader />}
+      {errorDelete && (
+        <Message variant="danger">
+          {errorDelete?.data?.message || errorDelete}
+        </Message>
+      )}
 
-      { isLoading ? <Loader /> : error ? <Message variant='danger'>{error}</Message> : (
-        
-        <Table striped bordered hover responsive className='table-sm'>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>NAME</th>
-              <th>EMAIL</th>
-              <th>ADMIN</th>
-              <th></th>
-            </tr>
-          </thead>
+      {isLoading ? (
+        <Loader />
+      ) : error ? (
+        <Message variant="danger">
+          {error?.data?.message || error}
+        </Message>
+      ) : (
+        <Card className="shadow-sm border-0">
+          <Card.Body>
+            <Table
+              hover
+              responsive
+              className="align-middle mb-0"
+            >
+              <thead className="table-light">
+                <tr>
+                  <th>ID</th>
+                  <th>User</th>
+                  <th>Email</th>
+                  <th className="text-center">Role</th>
+                  <th className="text-end">Actions</th>
+                </tr>
+              </thead>
 
-          <tbody>
-            { users.map((user) => (
-              <tr key={user._id}>
-                <td>{user._id}</td>
-                <td>{user.name}</td>
-                <td><a href={`mailto:${user.email}`}>{user.email}</a></td>
-                <td>{user.isAdmin ? <FaCheck style={{ color: 'green' }} /> : <FaTimes style={{ color: 'red' }} />}</td>
-                <td>
-                  <LinkContainer to={`/admin/user/${user._id}/edit`}>
-                    <Button variant='light' className='btn-sm'>
-                      <FaEdit />
-                    </Button>
-                  </LinkContainer>
+              <tbody>
+                {users.map((user) => (
+                  <tr key={user._id}>
+                    <td className="text-muted small">
+                      {user._id}
+                    </td>
 
-                  <Button variant='danger' className='btn-sm' onClick={() => deleteUserHandler(user._id)}>
-                    <FaTrash style={{ color: 'white' }} />
-                  </Button>
-                </td>
-              </tr>
+                    <td className="fw-semibold">
+                      {user.name}
+                    </td>
 
-            )) }
-          </tbody>
-        </Table>
+                    <td>
+                      <a
+                        href={`mailto:${user.email}`}
+                        className="text-decoration-none"
+                      >
+                        {user.email}
+                      </a>
+                    </td>
+
+                    <td className="text-center">
+                      {user.isAdmin ? (
+                        <span className="badge bg-success px-3 py-2">
+                          <FaCheck className="me-1" />
+                          Admin
+                        </span>
+                      ) : (
+                        <span className="badge bg-secondary px-3 py-2">
+                          <FaTimes className="me-1" />
+                          User
+                        </span>
+                      )}
+                    </td>
+
+                    <td className="text-end">
+                      <LinkContainer to={`/admin/user/${user._id}/edit`}>
+                        <Button
+                          variant="outline-primary"
+                          size="sm"
+                          className="me-2"
+                        >
+                          <FaEdit />
+                        </Button>
+                      </LinkContainer>
+
+                      <Button
+                        variant="outline-danger"
+                        size="sm"
+                        onClick={() =>
+                          deleteUserHandler(user._id)
+                        }
+                      >
+                        <FaTrash />
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </Card.Body>
+        </Card>
       )}
     </>
   )

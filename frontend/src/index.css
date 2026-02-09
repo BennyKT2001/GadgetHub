@@ -575,3 +575,18 @@ body {
   color: #00e5ff !important;
   transition: 0.2s ease;
 }
+
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.badge {
+  border-radius: 20px;
+  font-size: 0.8rem;
+}

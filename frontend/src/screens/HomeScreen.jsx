@@ -29,7 +29,7 @@ const HomeScreen = () => {
             <>
                 <Container className="mt-4">
                     <Meta title='Welcome To BookHub' />
-                    <h1>Latest Products</h1>
+                    <h1 className="cart-title mb-4">{keyword ? keyword : 'Latest Products'}</h1>
                     <Row>
                         {data.products.map((product) => ( // key={product._id }
                             <Col key={product._id} sm={12} md={6} lg={4} xl={3}>

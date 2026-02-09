@@ -62,7 +62,7 @@ const Header = () => {
                     {/* CART */}
                     <LinkContainer to="/cart">
                       <Nav.Link className="position-relative">
-                        <FaShoppingCart size={18} /> Cart
+                        <FaShoppingCart size={18} />  Cart
                         {cartItems.length > 0 && (
                           <Badge pill bg="danger" className="position-absolute start-100 translate-middle"
                             style={{ fontSize: '0.65rem' }} >

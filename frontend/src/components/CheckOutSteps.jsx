@@ -1,105 +1,59 @@
 import React from 'react'
-import { Nav } from 'react-bootstrap'
+import { Nav, Card } from 'react-bootstrap'
 import { LinkContainer } from 'react-router-bootstrap'
 
-const CheckOutSteps = ({step1, step2, step3, step4}) => {
+const CheckOutSteps = ({ step1, step2, step3, step4 }) => {
+  const steps = [
+    { step: step1, label: 'Sign In', path: '/login' },
+    { step: step2, label: 'Shipping', path: '/shipping' },
+    { step: step3, label: 'Payment', path: '/payment' },
+    { step: step4, label: 'Place Order', path: '/placeorder' },
+  ]
+
   return (
-    <Nav className="justify-content-center mb-5 gap-3 flex-wrap"
-      style={{
-        background: 'rgba(15, 32, 39, 0.8)',
-        padding: '15px 20px',
-        borderRadius: '12px',
-        backdropFilter: 'blur(10px)',
-        boxShadow: '0 5px 15px rgba(0,0,0,0.2)',
-      }} >
+    <Card className="mb-4 text-center"
+      style={{ background: '#0f2027', color: '#fff', borderRadius: '12px', padding: '12px 20px', }}
+    >
+      <Nav className="justify-content-center gap-3 flex-wrap">
+        {steps.map((s, idx) => (
+          <Nav.Item key={idx}>
+            {s.step ? (
+              <LinkContainer to={s.path}>
+                <Nav.Link className="checkout-step active-step px-3 py-2" >
+                  {s.label}
+                </Nav.Link>
+              </LinkContainer>
+            ) : (
+              <Nav.Link disabled className="checkout-step disabled px-3 py-2" >
+                {s.label}
+              </Nav.Link>
+            )}
+          </Nav.Item>
+        ))}
+      </Nav>
 
-      {/* Step 1: Sign In */}
-      <Nav.Item>
-        {step1 ? (
-          <LinkContainer to="/login">
-            <Nav.Link className="checkout-step active-step">
-              1. Sign In
-            </Nav.Link>
-          </LinkContainer>
-        ) : (
-          <Nav.Link disabled className="checkout-step">
-            1. Sign In
-          </Nav.Link>
-        )}
-      </Nav.Item>
-
-      {/* Step 2: Shipping */}
-      <Nav.Item>
-        {step2 ? (
-          <LinkContainer to="/shipping">
-            <Nav.Link className="checkout-step active-step">
-              2. Shipping
-            </Nav.Link>
-          </LinkContainer>
-        ) : (
-          <Nav.Link disabled className="checkout-step">
-            2. Shipping
-          </Nav.Link>
-        )}
-      </Nav.Item>
-
-      {/* Step 3: Payment */}
-      <Nav.Item>
-        {step3 ? (
-          <LinkContainer to="/payment">
-            <Nav.Link className="checkout-step active-step">
-              3. Payment
-            </Nav.Link>
-          </LinkContainer>
-        ) : (
-          <Nav.Link disabled className="checkout-step">
-            3. Payment
-          </Nav.Link>
-        )}
-      </Nav.Item>
-
-      {/* Step 4: Place Order */}
-      <Nav.Item>
-        {step4 ? (
-          <LinkContainer to="/placeorder">
-            <Nav.Link className="checkout-step active-step">
-              4. Place Order
-            </Nav.Link>
-          </LinkContainer>
-        ) : (
-          <Nav.Link disabled className="checkout-step">
-            4. Place Order
-          </Nav.Link>
-        )}
-      </Nav.Item>
-
-      {/* Styles */}
       <style>
         {`
           .checkout-step {
-            padding: 8px 18px !important;
-            border-radius: 25px !important;
+            border-radius: 25px;
             font-weight: 600;
             font-size: 0.9rem;
             letter-spacing: 0.5px;
             color: #aaa !important;
             background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
             transition: all 0.3s ease;
             pointer-events: none;
           }
 
           .checkout-step.active-step {
-            color: #000 !important;
             background: #00e5ff;
-            border: none;
-            box-shadow: 0 4px 10px rgba(0,229,255,0.4);
+            color: #0f2027 !important;
             pointer-events: auto;
           }
 
           .checkout-step.active-step:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0,229,255,0.6);
           }
 
           .checkout-step.disabled {
@@ -107,9 +61,8 @@ const CheckOutSteps = ({step1, step2, step3, step4}) => {
           }
         `}
       </style>
-
-    </Nav>
-  );
+    </Card>
+  )
 }
 
 export default CheckOutSteps

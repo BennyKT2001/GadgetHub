@@ -40,7 +40,7 @@ const OrderListScreen = () => {
               <tbody>
                 {orders.map((order) => (
                   <tr key={order._id}>
-                    <td className="text-muted small">
+                    <td className="text-muted small" style={{textAlign: 'left'}}>
                       {order._id.slice(0, 10)}…
                     </td>
                     <td>{order.user?.name || 'Unknown'}</td>

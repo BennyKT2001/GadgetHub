@@ -76,6 +76,10 @@ const Header = () => {
           <Navbar.Collapse id="basic-navbar-nav">
 
             {/* Right Side */}
+
+            {/* <SearchBox /> */}
+
+
             <Nav className="ms-auto align-items-center gap-3">
 
               <SearchBox />
@@ -89,8 +93,8 @@ const Header = () => {
                     transition: '0.3s',
                   }}
                 >
-                  <FaShoppingCart size={18} />{' '}
-                  <span className="ms-1">Cart</span>
+                  <FaShoppingCart size={15} />{' '}
+                  <span className="ms-1"></span>
 
                   {cartItems.length > 0 && (
                     <Badge

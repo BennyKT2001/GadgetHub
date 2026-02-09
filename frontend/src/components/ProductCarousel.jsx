@@ -12,9 +12,7 @@ const ProductCarousel = () => {
 
   return (
     <>
-        {isLoading ? (
-            <Loader />
-        ) : error ? (<Message variant='danger'>{error?.data?.message || error.error}</Message>) : (
+        { isLoading ? (<Loader />) : error ? (<Message variant='danger'>{error?.data?.message || error.error}</Message>) : (
             <Carousel pause='hover' className='bg-dark mb-4'>
                 {products.map(product => (
                     <Carousel.Item key={product._id}>
@@ -22,7 +20,7 @@ const ProductCarousel = () => {
                             <Image src={product.image} alt={product.name} fluid />
                             <Carousel.Caption className='carousel-caption'>
                                 <h2>
-                                    {product.name} ({product.price})
+                                    {product.name} (R{product.price})
                                 </h2>
                             </Carousel.Caption>
                         </Link>

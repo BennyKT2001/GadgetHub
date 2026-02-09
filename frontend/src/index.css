@@ -51,3 +51,16 @@ table th {
   bottom: 0;
   background: rgba(0, 0, 0, 0.5);
 }
+
+
+input:focus {
+    box-shadow: none !important;
+}
+
+.btn:focus {
+    box-shadow: none !important;
+}
+
+.btn:active {
+    box-shadow: none !important;
+}

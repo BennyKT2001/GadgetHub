@@ -9,6 +9,7 @@ import { addToCart } from '../../slices/cartSlice.js'
 import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { FaTrash } from 'react-icons/fa'
+import Meta from '../Meta.jsx'
 
 const ProductDetails = () => {
 
@@ -70,12 +71,14 @@ const ProductDetails = () => {
 
   return (
     <>
+        <Meta title={product.name} description={product.description} />
         <Link className="btn btn-light my-3" to="/">
             Go Back
         </Link>
 
         {isLoading ? <Loader /> : error ? <Message variant='danger'>{error?.data?.message || error.error}</Message> : !product ? <div>Error loading product details</div> : (
             <>
+                {/* <Meta title={product.name} /> */}
                 <Row>
                     <Col md={5}>
                         <Image src={product.image} alt={product.name} fluid />

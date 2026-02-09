@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import FormContainer from '../../components/FormContainer'
-import { Button, Col, Form, Row } from 'react-bootstrap'
+import { Button, Col, Form, Row, Card } from 'react-bootstrap'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import Loader from '../../components/Loader'
@@ -9,119 +8,154 @@ import { setCredentials } from '../../slices/authSlice'
 import { toast } from 'react-toastify'
 
 const RegisterScreen = () => {
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
 
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
 
-    // const [message, setMessage] = useState(null);
+  const [register, { isLoading }] = useRegisterMutation()
+  const { userInfo } = useSelector((state) => state.auth)
 
-    const dispatch = useDispatch();
-    const navigate = useNavigate();
+  const { search } = useLocation()
+  const sp = new URLSearchParams(search)
+  const redirect = sp.get('redirect') || '/'
 
-    const [register, { isLoading }] = useRegisterMutation();
+  useEffect(() => {
+    if (userInfo) {
+      navigate(redirect)
+    }
+  }, [navigate, userInfo, redirect])
 
-    const { userInfo } = useSelector((state) => state.auth);
+  const submitHandler = async (e) => {
+    e.preventDefault()
 
-    const { search } = useLocation();
-    const sp = new URLSearchParams(search);
-    const redirect = sp.get('redirect') || '/';
+    if (password !== confirmPassword) {
+      toast.error('Passwords do not match')
+      return
+    }
 
-    useEffect(() => { //! redirect if logged in
-        if (userInfo) {
-            navigate(redirect);
-        }
-    }, [navigate, userInfo, redirect]); //! redirect if logged in
-
-    const submitHandler = async (e) => {
-        e.preventDefault()
-
-        if (password !== confirmPassword) {
-            toast.error('Passwords do not match');
-            return;
-        } else {
-                try {
-                const res = await register({ name, email, password }).unwrap();
-                dispatch(setCredentials({ ...res }));
-                navigate(redirect);
-                toast.success('User registered successfully');
-            } catch (err) {
-                console.log(err);
-                toast.error('User registration failed');
-            }
-        }
-
-    };
+    try {
+      const res = await register({ name, email, password }).unwrap()
+      dispatch(setCredentials({ ...res }))
+      navigate(redirect)
+      toast.success('Welcome! Your account has been created 🎉')
+    } catch (err) {
+      toast.error(err?.data?.message || 'Registration failed')
+    }
+  }
 
   return (
-    <FormContainer>
-        <h1>Sign Up</h1>
-        <Form onSubmit={submitHandler}>
+    <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
+      <Card
+        className="border-0 shadow-lg rounded-4 p-4"
+        style={{ width: '100%', maxWidth: '460px' }}
+      >
+        <Card.Body>
+          {/* Header */}
+          <div className="text-center mb-4">
+            <h3 className="fw-bold mb-1">Create Your Account 👤</h3>
+            <p className="text-muted mb-0">
+              Join us and start shopping smart
+            </p>
+          </div>
 
-            <Form.Group controlId='name' className='my-3'>
-                <Form.Label>Name</Form.Label>
-                <Form.Control 
-                    type='text' 
-                    placeholder='Please enter your name' 
-                    value={name} 
-                    onChange={(e) => setName(e.target.value)}
-                    // required
-                ></Form.Control>
+          {/* Form */}
+          <Form onSubmit={submitHandler}>
+            <Form.Group controlId="name" className="mb-3">
+              <Form.Label className="fw-semibold">
+                Full Name
+              </Form.Label>
+              <Form.Control
+                type="text"
+                placeholder="John Doe"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                size="lg"
+                className="rounded-3"
+              />
             </Form.Group>
 
-            <Form.Group controlId='email' className='my-3'>
-                <Form.Label>Email Address</Form.Label>
-                <Form.Control 
-                    type='email' 
-                    placeholder='Enter email' 
-                    value={email} 
-                    onChange={(e) => setEmail(e.target.value)}
-                    // required
-                ></Form.Control>
+            <Form.Group controlId="email" className="mb-3">
+              <Form.Label className="fw-semibold">
+                Email Address
+              </Form.Label>
+              <Form.Control
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                size="lg"
+                className="rounded-3"
+              />
             </Form.Group>
 
-            <Form.Group controlId='password' className='my-3'>
-                <Form.Label>Password</Form.Label>
-                <Form.Control 
-                    type='password' 
-                    placeholder='Enter password' 
-                    value={password} 
-                    onChange={(e) => setPassword(e.target.value)}
-                    // required
-                ></Form.Control>
+            <Form.Group controlId="password" className="mb-3">
+              <Form.Label className="fw-semibold">
+                Password
+              </Form.Label>
+              <Form.Control
+                type="password"
+                placeholder="Create a strong password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                size="lg"
+                className="rounded-3"
+              />
             </Form.Group>
 
-            <Form.Group controlId='confirmPassword' className='my-3'>
-                <Form.Label>Confirm Your Password</Form.Label>
-                <Form.Control 
-                    type='password' 
-                    placeholder='Confirm password' 
-                    value={confirmPassword} 
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    // required
-                ></Form.Control>
+            <Form.Group controlId="confirmPassword" className="mb-4">
+              <Form.Label className="fw-semibold">
+                Confirm Password
+              </Form.Label>
+              <Form.Control
+                type="password"
+                placeholder="Repeat your password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                size="lg"
+                className="rounded-3"
+              />
             </Form.Group>
 
-            <Button type='submit' variant='primary' className='mt-2' disabled={isLoading}>
-                Register
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="w-100 py-2 fw-bold rounded-3"
+              style={{
+                background: 'linear-gradient(135deg, #00e5ff, #00bcd4)',
+                border: 'none',
+                color: '#000',
+              }}
+            >
+              Create Account
             </Button>
 
-            {isLoading && <Loader />}
+            {isLoading && (
+              <div className="text-center mt-3">
+                <Loader />
+              </div>
+            )}
+          </Form>
 
-        </Form>
-
-        <Row className='py-3'>
-            <Col>
-                Already have an account ?{' '}
-                    <Link to={redirect ? `/login?redirect=${redirect}` : '/login'}>
-                        Login
-                    </Link>
-            </Col>
-        </Row>
-
-
-    </FormContainer>
+          {/* Footer */}
+          <div className="text-center mt-4">
+            <small className="text-muted">
+              Already have an account?{' '}
+              <Link
+                to={redirect ? `/login?redirect=${redirect}` : '/login'}
+                className="fw-semibold text-decoration-none"
+                style={{ color: '#00bcd4' }}
+              >
+                Sign in
+              </Link>
+            </small>
+          </div>
+        </Card.Body>
+      </Card>
+    </div>
   )
 }
 

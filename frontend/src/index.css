@@ -556,3 +556,9 @@ input:focus {
         top: 20px !important;
     }
 }
+
+
+
+body {
+  background: linear-gradient(180deg, #f8f9fa, #eef2f5);
+}

@@ -5,26 +5,30 @@ import Rating from '../Rating/Rating.jsx'
 
 const Products = ({ product }) => {
   return (
-    <Card className="my-3 p-3 rounded">
-        <Link to={`/product/${product._id}`}>
-            <Card.Img src={product.image} variant="top" />
-        </Link>
+    <Card className="product-card h-100">
+      <Link to={`/product/${product._id}`} className="product-image-link">
+        <div className="product-image-wrapper">
+          <Card.Img variant="top" src={product.image} alt={product.name}
+            className="product-image" />
+        </div>
+      </Link>
 
-        <Card.Body>
-            <Link to={`/product/${product._id}`}>
-                <Card.Title as="div" className="product-title">
-                    <strong>{product.name}</strong>
+        <Card.Body className="d-flex flex-column">
+            <Link to={`/product/${product._id}`} className="product-title-link">
+                <Card.Title className="product-title">
+                    {product.name}
                 </Card.Title>
             </Link>
 
-            <Card.Text as="h3">
-                <Rating value={product.rating} text={`${product.numReviews} reviews`} />
-            </Card.Text>
+            <div className="mt-2">
+                <Rating value={product.rating}
+                    text={`${product.numReviews} reviews`} />
+            </div>
 
-            <Card.Text as="h3">R{product.price}</Card.Text>
-
+            <div className="mt-auto product-price">
+                R{product.price}
+            </div>
         </Card.Body>
-
     </Card>
   )
 }

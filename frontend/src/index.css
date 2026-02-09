@@ -562,3 +562,16 @@ input:focus {
 body {
   background: linear-gradient(180deg, #f8f9fa, #eef2f5);
 }
+
+
+.navbar .nav-link:hover,
+.dropdown-toggle:hover {
+  color: #00e5ff !important;
+  transition: 0.2s ease;
+}
+
+.navbar .nav-link.active,
+.dropdown-toggle.active {
+  color: #00e5ff !important;
+  transition: 0.2s ease;
+}

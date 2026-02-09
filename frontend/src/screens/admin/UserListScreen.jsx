@@ -41,6 +41,9 @@ const UserListScreen = () => {
       <div className="d-flex align-items-center mb-4">
         <FaUsers size={28} className="me-2 text-primary" />
         <h1 className="mb-0 fw-bold">Users</h1>
+        {/* <small className="text-muted">
+          Manage and organise your store items
+        </small> */}
       </div>
 
       {loadingDelete && <Loader />}
@@ -59,11 +62,7 @@ const UserListScreen = () => {
       ) : (
         <Card className="shadow-sm border-0">
           <Card.Body>
-            <Table
-              hover
-              responsive
-              className="align-middle mb-0"
-            >
+            <Table hover responsive className="align-middle mb-0" >
               <thead className="table-light">
                 <tr>
                   <th>ID</th>

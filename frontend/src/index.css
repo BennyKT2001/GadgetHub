@@ -455,3 +455,104 @@ input:focus {
         padding: 20px 15px;
     }
 }
+
+
+/* PLACE ORDER SCREEN */
+
+/* Summary Card */
+.summary-card {
+    padding: 20px;
+    background: #f8fafc; /* soft neutral background */
+}
+
+/* Hover shadow on items */
+.hover-shadow:hover {
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Product link */
+.item-link {
+    color: #00bcd4;
+    transition: color 0.2s;
+}
+
+.item-link:hover {
+    color: #0288d1;
+}
+
+/* Place Order Button */
+.place-order-btn {
+    background: linear-gradient(135deg, #00e5ff, #00bcd4);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    transition: all 0.2s ease-in-out;
+}
+
+.place-order-btn:hover {
+    background: linear-gradient(135deg, #00bcd4, #0097a7);
+    color: #fff;
+}
+
+/* Card rounded and shadow */
+.card.rounded-4 {
+    border-radius: 18px !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .summary-card {
+        top: 20px !important;
+    }
+}
+
+
+
+/* ORDER SCREEN MODERN */
+
+/* Summary Card */
+.summary-card {
+    padding: 20px;
+    background: #f8fafc;
+}
+
+/* Hover shadow for items */
+.hover-shadow:hover {
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Product links */
+.item-link {
+    color: #00bcd4;
+    transition: color 0.2s;
+}
+.item-link:hover {
+    color: #0288d1;
+}
+
+/* Gradient buttons */
+.btn-gradient {
+    background: linear-gradient(135deg, #00e5ff, #00bcd4);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    transition: all 0.2s ease-in-out;
+}
+.btn-gradient:hover {
+    background: linear-gradient(135deg, #00bcd4, #0097a7);
+    color: #fff;
+}
+
+/* Rounded cards */
+.card.rounded-4 {
+    border-radius: 18px !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .summary-card {
+        top: 20px !important;
+    }
+}

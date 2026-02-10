@@ -96,7 +96,7 @@ const OrderListScreen = () => {
 
       {/* Pagination */}
       <div className="mt-4 d-flex justify-content-center">
-        <Paginate pages={data?.orderPages} page={data?.orderPage} isAdmin />
+        <Paginate pages={data?.orderPages} page={data?.orderPage} isAdmin basePath="/admin/orderlist/" />
       </div>
 
     </>

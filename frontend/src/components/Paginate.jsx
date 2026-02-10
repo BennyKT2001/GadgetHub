@@ -7,6 +7,7 @@ const Paginate = ({
   page,
   isAdmin = false,
   keyword = '',
+  basePath = '',
 }) => {
   if (pages <= 1) return null
 
@@ -17,8 +18,8 @@ const Paginate = ({
 
         let link = ''
 
-        if (isAdmin) {
-          link = `/admin/orderlist/page/${pageNumber}`
+        if (isAdmin && basePath) {
+          link = `${basePath}/page/${pageNumber}`
         } else if (keyword) {
           link = `/search/${keyword}/page/${pageNumber}`
         } else {

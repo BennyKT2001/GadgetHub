@@ -109,8 +109,35 @@ const updateOrderToDelivered = asyncHandler(async (req, res) => {
 //@route GET /api/orders
 //@access Private/Admin
 const getOrders = asyncHandler(async (req, res) => {
-    const orders = await Order.find({}).populate('user', 'id name'); //! This populates the user field in the order with the user's name and email
-    res.status(200).json(orders);
+
+    const pageSize = 5; //! Number of orders to display per page
+    const orderPage = Number(req.query.pageNumber) || 1; //! Get page number from query string, default to 1 if not provided
+
+
+    const keyword = req.query.keyword //! Get keyword from query string
+        ? {
+            _id: {
+                $regex: req.query.keyword,
+                $options: 'i',
+            }
+        } : {};
+
+        //! Get count of all orders.
+    const count = await Order.countDocuments(keyword);
+
+    const orders = await Order.find(keyword)
+        .populate('user', 'id name') //! This populates the user field in the order with the user's name and email
+        .limit(pageSize) //! Limit the number of orders
+        .skip(pageSize * (orderPage - 1)); //! Skip orders based on the page number
+
+    res.status(200).json({ orders, orderPage, orderPages: Math.ceil(count / pageSize) }); //! Send the orders, page number, and number of pages.
+
+    //! Get all orders without pagination
+    // const orders = await Order.find({}).populate('user', 'id name'); //! This populates the user field in the order with the user's name and email
+    // res.status(200).json(orders);
+
+    // const orders = await Order.find({}).populate('user', 'id name'); //! This populates the user field in the order with the user's name and email
+    // res.status(200).json(orders);
 });
 
 

@@ -5,9 +5,14 @@ import { FaTimes } from 'react-icons/fa'
 import { useGetOrdersQuery } from '../../slices/ordersApiSlice'
 import Loader from '../../components/Loader'
 import Message from '../../components/Message'
+import Paginate from '../../components/Paginate'
+import { useParams } from 'react-router-dom'
 
 const OrderListScreen = () => {
-  const { data: orders, isLoading, error } = useGetOrdersQuery()
+
+  const { pageNumber } = useParams()
+
+  const { data, isLoading, error } = useGetOrdersQuery({pageNumber})
 
   return (
     <>
@@ -38,7 +43,7 @@ const OrderListScreen = () => {
               </thead>
 
               <tbody>
-                {orders.map((order) => (
+                {data.orders.map((order) => (
                   <tr key={order._id}>
                     <td className="text-muted small" style={{textAlign: 'left'}}>
                       {order._id.slice(0, 10)}…
@@ -88,6 +93,12 @@ const OrderListScreen = () => {
           </Card.Body>
         </Card>
       )}
+
+      {/* Pagination */}
+      <div className="mt-4 d-flex justify-content-center">
+        <Paginate pages={data?.orderPages} page={data?.orderPage} isAdmin />
+      </div>
+
     </>
   )
 }

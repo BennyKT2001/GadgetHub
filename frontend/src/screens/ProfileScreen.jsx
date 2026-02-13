@@ -11,7 +11,9 @@ import { useProfileMutation } from '../slices/usersApiSlice'
 import { setCredentials } from '../slices/authSlice'
 import { useGetMyOrdersQuery } from '../slices/ordersApiSlice'
 
+
 const ProfileScreen = () => {
+
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -107,43 +109,47 @@ const ProfileScreen = () => {
             ) : orders.length === 0 ? (
               <Message variant="info">You have no orders yet.</Message>
             ) : (
-              <Table hover responsive className="align-middle">
-                <thead className="table-light">
-                  <tr>
-                    <th>ID</th>
-                    <th>DATE</th>
-                    <th>TOTAL</th>
-                    <th>PAID</th>
-                    <th>DELIVERED</th>
-                    <th>ACTIONS</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {orders.map((order) => (
-                    <tr key={order._id}>
-                      <td className="text-muted small">{order._id}</td>
-                      <td>{order.createdAt.substring(0, 10)}</td>
-                      <td>ZAR {order.totalPrice}</td>
-                      <td>
-                        {order.isPaid ? order.paidAt.substring(0, 10) : <FaTimes style={{ color: 'red' }} />}
-                      </td>
-                      <td>
-                        {order.isDelivered
-                          ? order.deliveredAt.substring(0, 10)
-                          : <FaTimes style={{ color: 'red' }} />}
-                      </td>
-                      <td>
-                        <LinkContainer to={`/order/${order._id}`}>
-                          <Button size="sm" variant="outline-primary">
-                            Details
-                          </Button>
-                        </LinkContainer>
-                      </td>
+              <>
+                <Table hover responsive className="align-middle">
+                  <thead className="table-light">
+                    <tr>
+                      <th>ID</th>
+                      <th>DATE</th>
+                      <th>TOTAL</th>
+                      <th>PAID</th>
+                      <th>DELIVERED</th>
+                      <th>ACTIONS</th>
                     </tr>
-                  ))}
-                </tbody>
-              </Table>
+                  </thead>
+
+                  <tbody>
+                    {orders.map((order) => (
+                      <tr key={order._id}>
+                        <td className="text-muted small">{order._id}</td>
+                        <td>{order.createdAt.substring(0, 10)}</td>
+                        <td>ZAR {order.totalPrice}</td>
+                        <td>
+                          {order.isPaid ? order.paidAt.substring(0, 10) : <FaTimes style={{ color: 'red' }} />}
+                        </td>
+                        <td>
+                          {order.isDelivered
+                            ? order.deliveredAt.substring(0, 10)
+                            : <FaTimes style={{ color: 'red' }} />}
+                        </td>
+                        <td>
+                          <LinkContainer to={`/order/${order._id}`}>
+                            <Button size="sm" variant="outline-primary">
+                              Details
+                            </Button>
+                          </LinkContainer>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+
+                </Table>
+
+              </>
             )}
           </Card.Body>
         </Card>

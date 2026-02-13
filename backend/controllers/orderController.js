@@ -45,8 +45,8 @@ const addOrderItems = asyncHandler(async (req, res) => {
 //@route GET /api/orders/myorders
 //@access Private
 const getMyOrders = asyncHandler(async (req, res) => {
-    const orders = await Order.find({ user: req.user._id });
-    res.json(orders);
+        const orders = await Order.find({ user: req.user._id });
+        res.status(200).json(orders);
 });
 
 
@@ -110,7 +110,7 @@ const updateOrderToDelivered = asyncHandler(async (req, res) => {
 //@access Private/Admin
 const getOrders = asyncHandler(async (req, res) => {
 
-    const pageSize = 5; //! Number of orders to display per page
+    const pageSize = 3; //! Number of orders to display per page
     const orderPage = Number(req.query.pageNumber) || 1; //! Get page number from query string, default to 1 if not provided
 
 

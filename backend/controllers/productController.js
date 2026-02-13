@@ -7,7 +7,7 @@ import Product from "../models/productModel.js";
 export const getProducts = asyncHandler(async (req, res) => {
 
     //! Pagination = get 2 products per page.
-    const pageSize = 4;
+    const pageSize = 3;
     const page = Number(req.query.pageNumber) || 1;
 
     const keyword = req.query.keyword

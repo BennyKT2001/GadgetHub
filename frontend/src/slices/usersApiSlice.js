@@ -35,8 +35,9 @@ export const usersApiSlice = apiSlice.injectEndpoints({
         }),
 
         getUsers: builder.query({ //! This will be used to get all users by sending a GET request to the users endpoint
-            query: () => ({
+        query: ({keyword, pageNumber}) => ({
                 url: `${USERS_URL}`,
+                params: { keyword, pageNumber },
             }),
             providesTags: ['User'],
             keepUnusedDataFor: 5,

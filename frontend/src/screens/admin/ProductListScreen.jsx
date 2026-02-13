@@ -4,9 +4,7 @@ import { FaEdit, FaTrash, FaPlus, FaBoxOpen } from 'react-icons/fa'
 import { LinkContainer } from 'react-router-bootstrap'
 import Message from '../../components/Message'
 import Loader from '../../components/Loader'
-import {
-  useCreateProductMutation,
-  useDeleteProductMutation,
+import { useCreateProductMutation, useDeleteProductMutation,
   useGetProductsQuery,
 } from '../../slices/productsApiSlice'
 import { toast } from 'react-toastify'
@@ -152,7 +150,7 @@ const ProductListScreen = () => {
 
                 {/* Pagination */}
                 <div className="mt-4 d-flex justify-content-center">
-                    <Paginate pages={data.pages} page={data.page} isAdmin />
+                    <Paginate pages={data.pages} page={data.page} isAdmin basePath='/admin/productlist' />
                 </div>
             </>
         )}

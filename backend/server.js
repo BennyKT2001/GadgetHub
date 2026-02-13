@@ -12,7 +12,7 @@ import uploadRoutes from './routes/uploadRoutes.js';
 
 
 
-const PORT = process.env.PORT || 8001; //! Use PORT from environment variables or default to 8000.
+const PORT = process.env.PORT || 8000; //! Use PORT from environment variables or default to 8000.
 
 connectDB();
 const app = express(); //! Initializing the express app.
@@ -40,7 +40,7 @@ app.use('/api/config/paypal', (req, res) => res.send({
     clientId: process.env.PAYPAL_CLIENT_ID
 }));
 
-const __dirname = path.resolve();
+const __dirname = path.resolve(); //! Setting up static folder for uploads.
 app.use('/uploads', express.static(path.join(__dirname, '/uploads')));
 
 

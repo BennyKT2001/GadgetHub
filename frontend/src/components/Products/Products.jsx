@@ -2,13 +2,16 @@ import React from 'react'
 import { Card } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 import Rating from '../Rating/Rating.jsx'
+import { BASE_URL} from '../../constants.js'
 
 const Products = ({ product }) => {
   return (
     <Card className="product-card h-100">
       <Link to={`/product/${product._id}`} className="product-image-link">
         <div className="product-image-wrapper">
-          <Card.Img variant="top" src={product.image} alt={product.name}
+          {/* src={product.image} */}
+          {/* src={`${BASE_URL}${product.image}`} */}
+          <Card.Img variant="top"  src={product.image} alt={product.name}
             className="product-image" />
         </div>
       </Link>

@@ -50,6 +50,7 @@ const router = createBrowserRouter(
 
       <Route path="" element={<AdminRoute />}>
         <Route path="/admin/orderlist" element={<OrderListScreen />} />
+        <Route path="/admin/orderlist/page/:pageNumber" element={<OrderListScreen />} />
 
         <Route path="/admin/productlist" element={<ProductListScreen />} />
         <Route path="/admin/productlist/page/:pageNumber" element={<ProductListScreen />} />

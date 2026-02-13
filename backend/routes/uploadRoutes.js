@@ -27,17 +27,17 @@ function checkFileType(file, cb) {
 
 const upload = multer({
     storage,
-    fileFilter: function (req, file, cb) {
-        checkFileType(file, cb);
-    }
+    // fileFilter: function (req, file, cb) {
+    //     checkFileType(file, cb);
+    // }
 })
 
 
 router.post('/', upload.single('image'), (req, res) => {
     res.send({
         message: 'Image uploaded successfully',
-        // image: `/${req.file.path}`,
-        image: `/uploads/${req.file.filename}`,
+        image: `/${req.file.path}`,
+        // image: `/uploads/${req.file.filename}`,
         // image: `/uploads/${req.file.filename}`
     });
 });

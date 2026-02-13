@@ -46,10 +46,6 @@ export const productsApiSlice = apiSlice.injectEndpoints({
                 url: `${UPLOAD_URL}`,
                 method: 'POST',
                 body: data,
-                // headers: {
-                //     'Content-Type': 'multipart/form-data', ${BASE_URL}/${UPLOAD_URL}
-                // },
-                formData: true
             }),
         }),
 

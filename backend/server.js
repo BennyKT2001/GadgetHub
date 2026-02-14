@@ -24,10 +24,6 @@ app.use(cookieParser()); //! Middleware to parse cookies.
 
 //! Basic route to check server status.
 
-app.get('/', (req, res) => { //! Basic route setting.
-    res.send('Server running...');
-});
-
 app.use('/api/products', productRoutes); //! Using the product routes.
 app.use('/api/users', userRoutes); //! Using the user routes.
 app.use('/api/orders', orderRoutes);
@@ -42,6 +38,22 @@ app.use('/api/config/paypal', (req, res) => res.send({
 
 const __dirname = path.resolve(); //! Setting up static folder for uploads.
 app.use('/uploads', express.static(path.join(__dirname, '/uploads')));
+
+if (process.env.NODE_ENV === 'production') {
+    // app.use(express.static(path.join(__dirname, '/frontend/build')));
+    const frontendPath = path.join(__dirname, 'frontend', 'dist');
+
+    app.use(express.static(frontendPath));
+
+    app.get(/.*/, (req, res) => {
+        // res.sendFile(path.resolve(__dirname, 'frontend', 'dist', 'index.html'));
+        res.sendFile(path.join(frontendPath, 'index.html'));
+    });
+} else {
+    app.get('/', (req, res) => { //! Basic route setting.
+        res.send('Server running...');
+    });
+}
 
 
 app.use(notFound); //! Middleware for handling 404 errors.

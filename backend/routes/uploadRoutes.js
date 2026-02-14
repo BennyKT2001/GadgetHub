@@ -6,7 +6,7 @@ const router = express.Router();
 
 const storage = multer.diskStorage({
     destination(req, file, cb) {
-        cb(null, 'uploads/');
+        cb(null, './uploads');
     },
     filename(req, file, cb) {
         cb(null, `${file.fieldname}-${Date.now()}${path.extname(file.originalname)}`);
@@ -36,7 +36,8 @@ const upload = multer({
 router.post('/', upload.single('image'), (req, res) => {
     res.send({
         message: 'Image uploaded successfully',
-        image: `/${req.file.path}`,
+        image: `/uploads/${req.file.filename}`,
+        // image: `/${req.file.path}`,
         // image: `/uploads/${req.file.filename}`,
         // image: `/uploads/${req.file.filename}`
     });

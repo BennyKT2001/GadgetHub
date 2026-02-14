@@ -136,10 +136,7 @@ const Header = () => {
 
               {/* ADMIN */}
               {userInfo?.isAdmin && (
-                <NavDropdown
-                  align="end"
-                  menuVariant="dark"
-                  title="Admin"
+                <NavDropdown align="end" menuVariant="dark" title="Admin"
                   id="admin-menu"
                 >
                   <LinkContainer to="/admin/userlist">

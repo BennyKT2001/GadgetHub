@@ -49,13 +49,14 @@ const Header = () => {
                 </Navbar.Brand>
               </LinkContainer>
 
-              <Navbar.Toggle aria-controls="main-nav" />
-
-              <Navbar.Collapse id="main-nav">
                   {/* SEARCH */}
                   <div className="mx-md-auto my-3 my-md-0">
                     <SearchBox />
                   </div>
+
+              <Navbar.Toggle aria-controls="main-nav" />
+
+              <Navbar.Collapse id="main-nav">
 
                   {/* RIGHT NAV */}
                   <Nav className="align-items-center gap-3 ms-md-3">

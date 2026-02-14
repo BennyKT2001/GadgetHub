@@ -1,0 +1,8 @@
+.navbar .nav-link:hover {
+  transform: translateY(-1px);
+  transition: 0.2s ease;
+}
+
+.navbar .nav-link {
+  transition: 0.2s ease;
+}

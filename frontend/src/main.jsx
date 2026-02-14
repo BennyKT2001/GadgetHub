@@ -8,7 +8,7 @@ import './index.css';
 import App from './App.jsx';
 import HomeScreen from './screens/HomeScreen.jsx';
 import ProductDetails from './components/Products/ProductDetails.jsx';
-import CartScreen from './screens/cartScreen.jsx';
+import CartScreen from './screens/CartScreen.jsx';
 import LoginScreen from './screens/auth/LoginScreen.jsx';
 import RegisterScreen from './screens/auth/RegisterScreen.jsx';
 import ShippingScreen from './screens/ShippingScreen.jsx';

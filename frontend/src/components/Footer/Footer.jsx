@@ -5,10 +5,10 @@ import { FaInstagram, FaLinkedin, FaGithub, FaTwitter } from 'react-icons/fa'
 const Footer = () => {
   const currentYear = new Date().getFullYear()
   const socialLinks = {
-    instagram: 'https://www.instagram.com/yourprofile',
-    linkedin: 'https://www.linkedin.com/in/yourprofile',
-    github: 'https://github.com/yourprofile',
-    twitter: 'https://twitter.com/yourprofile',
+    linkedin: "https://www.linkedin.com/in/benedictkt/",
+    github: "https://github.com/BennyKT2001",
+    twitter: "https://x.com/BenedictKitwa?t=2I1cpVRUBIBSuCPLNWEoVg&s=09",
+    instagram: "https://www.instagram.com/benedict.kitwa/",
     designedBy: 'https://benny-dev.vercel.app/',
   }
 

@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { updateCart } from '../utils/cartUtils';
-import { reset } from 'colors';
 
 const initialState = localStorage.getItem('cart') ? JSON.parse(localStorage.getItem('cart')) : {cartItems: [], shippingAddress: {}, paymentMethod: 'PayPal' };
 
@@ -38,7 +37,10 @@ const cartSlice = createSlice({
             return updateCart(state);
         },
 
-        resetCart: (state) => (state = initialState),
+        resetCart: (state) => {
+            state = initialState;
+            return updateCart(state);
+        },
 
         removeFromCart: (state, action) => {
             state.cartItems = state.cartItems.filter((x) => x._id !== action.payload);

@@ -15,6 +15,7 @@ import { logout } from '../../slices/authSlice'
 import { useNavigate } from 'react-router-dom'
 import SearchBox from '../SearchBox'
 import './Header.css'
+import { resetCart } from '../../slices/cartSlice'
 
 const Header = () => {
   const dispatch = useDispatch()
@@ -26,8 +27,9 @@ const Header = () => {
   const [logoutApiCall] = useLogoutMutation()
 
   const logoutHandler = async () => {
-    await logoutApiCall()
+    await logoutApiCall().unwrap()
     dispatch(logout())
+    dispatch(resetCart())
     navigate('/login')
   }
 

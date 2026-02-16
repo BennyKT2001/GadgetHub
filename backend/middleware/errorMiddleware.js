@@ -9,11 +9,6 @@ const errorHandler = (err, req, res, next) => {
     res.status(statusCode);
     let message = err.message;
 
-    // Handle specific Mongoose errors
-    if (err.name === 'CastError' && err.kind === 'ObjectId') {
-        message = ' ❌ Resource not found ❌ ';
-        res.status(404);
-    }
 
     res.json({
         message,

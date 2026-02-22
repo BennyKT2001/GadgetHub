@@ -122,7 +122,13 @@ const RegisterScreen = () => {
                 <div className="text-center mt-4">
                     <small className="text-muted">
                         Already have an account?{' '}
-                        <Link to={redirect ? `/login?redirect=${redirect}` : '/login'}
+                        {/* <Link to={redirect ? `/login?redirect=${redirect}` : '/login'}
+                            className="fw-semibold text-decoration-none"
+                            style={{ color: '#00bcd4' }}
+                        >
+                            Sign in
+                        </Link> */}
+                        <Link to={`/login${location.search}`}
                             className="fw-semibold text-decoration-none"
                             style={{ color: '#00bcd4' }}
                         >

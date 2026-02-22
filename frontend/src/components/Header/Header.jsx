@@ -16,10 +16,13 @@ import { useNavigate } from 'react-router-dom'
 import SearchBox from '../SearchBox'
 import './Header.css'
 import { resetCart } from '../../slices/cartSlice'
+import { useLocation } from 'react-router-dom'
 
 const Header = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+
+  const location = useLocation()
 
   const cartItems = useSelector((state) => state.cart.cartItems)
   const userInfo = useSelector((state) => state.auth.userInfo)
@@ -118,15 +121,17 @@ const Header = () => {
                     </NavDropdown.Item>
                   </>
                 ) : (
+                  // to="/register"
                   <>
-                    <LinkContainer to="/login">
+                    <LinkContainer to={`/login${location.search}`}>
                       <NavDropdown.Item>
                         <FaSignInAlt className="me-2" />
                         Sign In
                       </NavDropdown.Item>
                     </LinkContainer>
 
-                    <LinkContainer to="/register">
+                    {/* to="/register" */}
+                    <LinkContainer to={`/register${location.search}`}>
                       <NavDropdown.Item>
                         <FaUserPlus className="me-2" />
                         Create Account
